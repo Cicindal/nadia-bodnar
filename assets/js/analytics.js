@@ -1,9 +1,9 @@
 // Configuration des statistiques sans cookies (RGPD / CNIL).
 // Choisissez provider: "umami" (recommandé) ou "cloudflare", puis renseignez votre identifiant.
 window.SITE_ANALYTICS_CONFIG = window.SITE_ANALYTICS_CONFIG || {
-  provider: "none", // "umami" | "cloudflare" | "none"
+  provider: "umami", // "umami" | "cloudflare" | "none"
   umami: {
-    websiteId: "",
+    websiteId: "11158ec6-7e48-4090-9d6f-b28b570a0a4f",
     scriptUrl: "https://cloud.umami.is/script.js",
     domains: "nadia-bodnar.fr,www.nadia-bodnar.fr",
   },
