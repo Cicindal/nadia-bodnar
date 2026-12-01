@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta name="robots" content="noindex,follow" />
+    <title>Page introuvable | Nadia Bodnar</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600;700&family=Cormorant+Garamond:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/assets/css/styles.css?v=20261026-gallery-frames" />
+    <script defer src="/assets/js/analytics.js?v=20261201"></script>
+  </head>
+  <body>
+    <div class="site-shell">
+      <header class="site-header">
+        <div class="nav-wrap">
+          <a class="brand" href="/index.html" aria-label="Accueil Nadia BODNAR">
+            <span class="brand-mark">Nadia BODNAR</span>
+            <span class="brand-note">Aquarelles</span>
+          </a>
+          <button class="menu-toggle" type="button" aria-expanded="false" data-menu-toggle>
+            Menu
+          </button>
+          <nav class="site-nav" data-site-nav>
+            <a href="/index.html">Accueil</a>
+            <a href="/about.html">&Agrave; propos</a>
+            <a href="/floral.html">Floral</a>
+            <a href="/portraits.html">Portraits</a>
+            <a href="/illustrations.html">Illustrations</a>
+            <a href="/paysages.html">Paysages</a>
+            <a href="/vie-citadine.html">Vie citadine</a>
+            <a href="/expositions.html">Expositions</a>
+          </nav>
+        </div>
+      </header>
+
+      <main>
+        <section class="page-section page-hero">
+          <div class="panel">
+            <div class="eyebrow">Erreur 404</div>
+            <h1>Cette page est introuvable</h1>
+            <p class="hero-lead">
+              Le lien suivi n&rsquo;existe plus ou a &eacute;t&eacute; d&eacute;plac&eacute;. Vous
+              pouvez revenir &agrave; l&rsquo;accueil ou parcourir les collections d&rsquo;aquarelles.
+            </p>
+            <div class="cta-row">
+              <a class="button" href="/index.html">Retour &agrave; l&rsquo;accueil</a>
+              <a class="ghost-button" href="/floral.html">Voir les collections</a>
+              <a class="ghost-button" href="/contact.html">Contact</a>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <div class="footer-shell">
+          <div class="footer-links">
+            <a href="/index.html">Accueil</a>
+            <a href="/about.html">&Agrave; propos</a>
+            <a href="/expositions.html">Expositions</a>
+            <a href="/contact.html">Contact</a>
+          </div>
+          <p class="footer-note">
+            Nadia BODNAR, artiste aquarelliste &agrave; Rivesaltes. <span data-current-year></span>
+          </p>
+        </div>
+      </footer>
+    </div>
+    <script>
+      (function () {
+        var toggle = document.querySelector("[data-menu-toggle]");
+        var nav = document.querySelector("[data-site-nav]");
+        if (toggle && nav) {
+          toggle.addEventListener("click", function () {
+            var expanded = toggle.getAttribute("aria-expanded") === "true";
+            toggle.setAttribute("aria-expanded", String(!expanded));
+            nav.classList.toggle("is-open");
+          });
+        }
+        document.querySelectorAll("[data-current-year]").forEach(function (node) {
+          node.textContent = String(new Date().getFullYear());
+        });
+      })();
+    </script>
+  </body>
+</html>

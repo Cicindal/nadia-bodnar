@@ -1,0 +1,28 @@
+# Métadonnées Synology NAS & OS
+@eaDir/
+\#recycle/
+.DS_Store
+._*
+Thumbs.db
+desktop.ini
+
+# Anciens fichiers Matomo (ne pas publier sur GitHub)
+matomo/
+assets/js/matomo-config.js
+assets/js/matomo.js
+
+# Doublons d'expositions non référencés (images déjà servies depuis assets/img/)
+6_Salons_Vernissages_Expositions/Béziers 2025/
+6_Salons_Vernissages_Expositions/Montgermont 29ème salon de l'Aquarelle 2025/
+6_Salons_Vernissages_Expositions/Rivesaltes 2022 médiathèque/
+6_Salons_Vernissages_Expositions/Presse/
+
+# Archives, sauvegardes et fichiers temporaires
+*.zip
+*.rar
+*.7z
+*.bak
+*.tmp
+*.log
+.vscode/
+.idea/
