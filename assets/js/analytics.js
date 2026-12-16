@@ -65,6 +65,7 @@ window.SITE_ANALYTICS_CONFIG = window.SITE_ANALYTICS_CONFIG || {
         return;
       }
       const href = link.getAttribute("href") || "";
+      if (href.startsWith("mailto:")) window.umami.track("contact-email-reveal");
       if (href.includes("instagram.com")) {
         window.umami.track("outbound-instagram");
       } else if (href.includes("artsper.com")) {

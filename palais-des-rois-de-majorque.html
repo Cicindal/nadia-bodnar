@@ -109,15 +109,12 @@
         ]
       }
     </script>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600;700&family=Cormorant+Garamond:wght@500;600;700&display=swap"
-      rel="stylesheet"
-    />
+    
+    
+    
     <link rel="stylesheet" href="assets/css/styles.css?v=20261026-gallery-frames" />
-    <script defer src="assets/js/analytics.js?v=20261201"></script>
-  </head>
+    
+  <link rel="stylesheet" href="studio/art.css"><script>if(self===parent){const a=document.createElement("script");a.src="assets/js/analytics.js";document.head.append(a)}</script></head>
   <body class="expositions-page">
     <div class="site-shell">
       <header class="site-header">
@@ -374,5 +371,17 @@
     <script src="assets/js/image-variants.js?v=20261105-illustrations"></script>
     <script src="assets/js/image-client.js?v=20261026l"></script>
     <script charset="utf-8" src="assets/js/site.js?v=20261026-gallery-frames"></script>
-  </body>
+  <script src="studio/gsap.min.js"></script><script src="studio/ScrollTrigger.min.js"></script><script src="studio/lenis.min.js"></script><script src="studio/art.js"></script><script>
+if(self!==parent){
+document.querySelector('.site-header')?.remove()
+document.querySelector('.site-footer')?.remove()
+const n=new URLSearchParams(location.search).get('embedded')||0
+setLanguage(['fr','en','uk'][n],false)
+document.querySelectorAll('a[href$=".html"]').forEach(a=>{
+if(a.href.includes('palais-des-rois'))a.href+='?embedded='+n
+else a.target='_parent'
+})
+if(location.search.includes('night'))document.head.insertAdjacentHTML('beforeend','<style>body{background:#13212a;color:#fff}body :is(h1,h2,p,.eyebrow,.event-meta,.list,.quote-block){color:#f4ede0;background:transparent}.panel,.event-card,.profile-card,.bio-copy{background:transparent}</style>')
+}
+</script></body>
 </html>
