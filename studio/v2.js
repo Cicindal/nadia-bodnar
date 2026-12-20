@@ -499,7 +499,7 @@ function render(){
  else{
   museumLoading??=new Promise((resolve,reject)=>{
     const script=document.createElement('script')
-    script.src='studio/museum.js?v=20261223';script.onload=resolve;script.onerror=reject;document.head.append(script)
+    script.src='studio/museum.js?v=20261224';script.onload=resolve;script.onerror=reject;document.head.append(script)
   })
   museumLoading.then(start).catch(()=>{
     museumLoading=null
