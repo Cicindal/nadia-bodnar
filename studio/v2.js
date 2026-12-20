@@ -18,7 +18,9 @@ const groups=[0,28,79,99,131,147],covers=[17,40,81,104,131,132],group=id=>groups
 
 const cat='Collections|Collections|Колекції',visit='Visite 3D|3D tour|3D тур',artist='L’artiste|The artist|Художниця',expo='Expositions|Exhibitions|Виставки',contact='Contact|Contact|Контакт',favorites='Favoris|Favourites|Обране',share='Partager|Share|Поділитися',home='Accueil|Home|Головна',room='Voir chez soi|In a room|В інтер’єрі'
 
-const link=(href,label,cl='')=>'<a class="'+cl+'" href="#'+href+'">'+T(label)+'</a>'
+const routeToFile={home:'index.html',catalog:'floral.html','collection/0':'floral.html','collection/1':'portraits.html','collection/2':'paysages.html','collection/3':'vie-citadine.html','collection/4':'illustrations.html','collection/5':'derniers-ajouts.html',about:'about.html',expos:'expositions.html',contact:'contact.html'}
+
+const link=(href,label,cl='')=>routeToFile[href]?'<a class="'+cl+'" href="'+routeToFile[href]+'" data-route="'+href+'">'+T(label)+'</a>':'<a class="'+cl+'" href="#'+href+'">'+T(label)+'</a>'
 
 const action=(href,label)=>link(href,T(label)+' <b>↗</b>','action')
 
@@ -362,6 +364,8 @@ function detail(i){
 
  const w=works[i],g=group(i),desc=typeof w.description==='string'?w.description:w.description?.[document.documentElement.lang]
 
+ const note=(typeof commentary!=='undefined'&&commentary[i]?.[lang])||desc
+
  const related=nums(g).filter(j=>j!==i).sort((a,b)=>distance(i,a)-distance(i,b)).slice(0,3)
 
  const safeAlt=(w.alt||w.title).replaceAll('"','&quot;')
@@ -374,9 +378,9 @@ function detail(i){
 
  <p>${[g===4?'':T('Aquarelle|Watercolour|Акварель'),w.dimensions,w.sold?T('Vendu|Sold|Продано'):w.price||T('Disponibilité sur demande|Availability on request|Наявність за запитом')].filter(Boolean).join(' · ')}</p>
 
- ${desc?'<p>'+desc+'</p>':''}<div class="palette">${(palettes[i]||[]).map(c=>'<button aria-label="'+T('Couleur|Colour|Колір')+' '+c+'" title="'+c+'" style="background:'+c+'"></button>').join('')}</div>
+ ${note?'<div class="art-note"><small>'+T('Regard sur l’œuvre|About this work|Про роботу')+'</small><p>'+note+'</p></div>':''}<div class="palette">${(palettes[i]||[]).map(c=>'<button aria-label="'+T('Couleur|Colour|Колір')+' '+c+'" title="'+c+'" style="background:'+c+'"></button>').join('')}</div>
 
- <div class="row"><button id="zoom" class="action">${T('Plein écran|Full screen|На весь екран')}</button>${action('wall/'+i,room)}${action('room/'+i,'Intérieurs 3D|3D interiors|3D інтер’єри')}</div>
+ <div class="row"><button id="zoom" class="action">${T('🔊 Écouter & zoomer|🔊 Listen & zoom|🔊 Слухати й збільшити')}</button>${action('wall/'+i,room)}${action('room/'+i,'Intérieurs 3D|3D interiors|3D інтер’єри')}</div>
 
  <div class="row">${action('contact/'+i,contact)}<button id="share" class="action">${T(share)}</button>${action('tour/'+i,visit)}</div>
 
@@ -578,6 +582,9 @@ document.addEventListener('click',e=>{
 
  if(a){
 
+ if(a.hasAttribute('data-route')&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey){
+ e.preventDefault();location.hash=a.dataset.route
+ }
  if(a.hasAttribute('data-show')&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey){
  e.preventDefault();location.hash='art/'+a.dataset.show
  }

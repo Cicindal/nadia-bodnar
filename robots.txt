@@ -2,3 +2,5 @@ User-agent: *
 Allow: /
 
 Sitemap: https://nadia-bodnar.fr/sitemap.xml
+Sitemap: https://nadia-bodnar.fr/sitemap-art.xml
+Sitemap: https://nadia-bodnar.fr/sitemap-images.xml
