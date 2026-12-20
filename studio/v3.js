@@ -140,24 +140,281 @@ function paint(){
  addEventListener('deviceorientation',tilt);cleanup.push(()=>{cancelAnimationFrame(raf);removeEventListener('deviceorientation',tilt)})
 }
 const places=[
- ['Kossiv',875,140,'Institut des Arts appliqués et décoratifs','nadia-bodnar-portrait-artiste-aquarelliste.jpg','about'],
- ['Montgermont',135,108,'Salon de l’Aquarelle · 2025','assets/img/salon-aquarelle-montgermont-2025-affiche.jpg','expos'],
- ['Béziers',430,222,'Exposition · 2025','assets/img/nadia-bodnar-exposition-beziers-2025-galerie.jpg','expos'],
- ['Narbonne',331,273,'Vue sur cours · 2026','assets/img/nadia-bodnar-vue-sur-cours-narbonne-2026.jpg','expos'],
- ['Baho',80,345,'Printemps des Arts · 2026','assets/img/nadia-bodnar-printemps-des-arts-baho-2026.jpg','expos'],
- ['Rivesaltes',243,344,'Médiathèque · 2022','assets/img/nadia-bodnar-exposition-mediatheque-rivesaltes-2022.jpg','expos'],
- ['Perpignan',320,410,'Palais des Rois de Majorque · 2024','6_Salons_Vernissages_Expositions/Perpignan_Palais des Rois de Majorque 2024/public-vernissage-palais-rois-majorque.jpg','expos']]
+ {
+  name:'Kossiv|Kosiv|Косів',
+  country:'Ukraine|Ukraine|Україна',
+  lat:48.3106,lng:25.0956,zoom:7,kind:'origin',
+  sub:'Institut des Arts appliqués et décoratifs · Ukraine|Institute of Applied & Decorative Arts · Ukraine|Інститут прикладного та декоративного мистецтва',
+  note:'Diplômée maître-artiste dans les Carpates ukrainiennes : un regard façonné par la céramique, la composition et la couleur.|Trained as a master artist in the Ukrainian Carpathians, where ceramics and composition shaped her eye.|Диплом майстра-художника в українських Карпатах — витоки її композиції та кольору.',
+  img:'nadia-bodnar-portrait-artiste-aquarelliste.jpg',
+  works:[135],path:'about'
+ },
+ {
+  name:'Montgermont',
+  country:'Bretagne, France|Brittany, France|Бретань, Франція',
+  lat:48.1567,lng:-1.7167,zoom:9,kind:'expo',
+  sub:'29e Salon de l’Aquarelle · 2025|29th Watercolour Salon · 2025|29-й Салон акварелі · 2025',
+  note:'Sélectionnée au Salon de l’Aquarelle de Montgermont, près de Rennes, rendez-vous reconnu de l’aquarelle contemporaine.|Selected for the Montgermont Watercolour Salon near Rennes, a celebrated gathering of contemporary watercolourists.|Участь у Салоні акварелі в Монжермоні поблизу Ренна.',
+  img:'assets/img/salon-aquarelle-montgermont-2025-affiche.jpg',
+  works:[],path:'expos'
+ },
+ {
+  name:'Paris & Montmartre',
+  country:'Île-de-France|Île-de-France|Іль-де-Франс',
+  lat:48.8566,lng:2.3522,zoom:12,kind:'paint',
+  sub:'Cafés, fleuristes & rues sous la pluie · 11 aquarelles|Cafés, florists & rainy streets · 11 watercolours|Кав’ярні, квіткарні й вулиці · 11 акварелей',
+  note:'De Montmartre à la Tour Eiffel, la vie parisienne inspire toute une série de scènes citadines vibrantes et lumineuses.|From Montmartre to the Eiffel Tower, Parisian street life inspires a vibrant series of urban watercolours.|Від Монмартра до Ейфелевої вежі — ціла серія міських акварелей.',
+  img:'assets/img/optimized/vie-citadine-aquarelle-20-paris-belle-epoque-4460dd6215-559.webp',
+  works:[118,107,106,105,115,120],path:'collection/3',cta:'Vie citadine|City life|Місто'
+ },
+ {
+  name:'Les Dombes',
+  country:'Ain, France|Ain, France|Ен, Франція',
+  lat:45.9833,lng:5.0333,zoom:10,kind:'paint',
+  sub:'Église des Dombes sous ciel bleu|Church of Les Dombes under a blue sky|Церква в Домбі під блакитним небом',
+  note:'Une halte lumineuse dans l’Ain, saisie entre pierre claire, arbres d’été et ciel d’aquarelle.|A luminous stop in the Ain countryside, captured between pale stone, summer foliage, and open sky.|Світла зупинка в регіоні Ен — камінь, літо й прозоре небо.',
+  img:'assets/img/optimized/paysage-aquarelle-18-eglise-dombes-ciel-bleu-365f5545fe-640.webp',
+  works:[96],path:'art/96',cta:'Voir l’œuvre|View artwork|Дивитися роботу'
+ },
+ {
+  name:'Béziers',
+  country:'Hérault, Occitanie|Hérault, Occitania|Еро, Окситанія',
+  lat:43.3442,lng:3.2158,zoom:11,kind:'expo',
+  sub:'Exposition en galerie · 2025|Gallery exhibition · 2025|Виставка в галереї · 2025',
+  note:'Accrochage en galerie à Béziers réunissant fleurs, portraits et scènes de lumière méridionale.|A gallery exhibition in Béziers bringing together florals, portraits, and sunlit southern scenes.|Галерейна виставка в Безьє: квіти, портрети й південне світло.',
+  img:'assets/img/nadia-bodnar-exposition-beziers-2025-galerie.jpg',
+  works:[],path:'expos'
+ },
+ {
+  name:'Narbonne',
+  country:'Aude, Occitanie|Aude, Occitania|Од, Окситанія',
+  lat:43.1839,lng:3.0031,zoom:11,kind:'expo',
+  sub:'Vue sur cours · 2026|Vue sur cours · 2026|Vue sur cours · 2026',
+  note:'Présentation d’aquarelles récentes à Narbonne dans le cadre de « Vue sur cours ».|Recent watercolours presented in Narbonne for "Vue sur cours".|Показ нових акварелей у Нарбонні в межах «Vue sur cours».',
+  img:'assets/img/nadia-bodnar-vue-sur-cours-narbonne-2026.jpg',
+  works:[],path:'expos'
+ },
+ {
+  name:'Rivesaltes',
+  country:'Pyrénées-Orientales|Pyrénées-Orientales|Східні Піренеї',
+  lat:42.7692,lng:2.8742,zoom:12,kind:'origin',
+  sub:'Atelier de l’artiste · Médiathèque 2022|Artist’s studio · Media library 2022|Майстерня художниці · Медіатека 2022',
+  note:'Port d’attache et atelier de Nadia Bodnar dans les Pyrénées-Orientales, où naissent ses aquarelles au rythme de la lumière catalane.|Nadia Bodnar’s home and studio in the Pyrénées-Orientales, where her watercolours take shape in Catalan light.|Дім і майстерня Надії Боднар у Східних Піренеях, де народжуються її акварелі.',
+  img:'assets/img/nadia-bodnar-exposition-mediatheque-rivesaltes-2022.jpg',
+  works:[],path:'about'
+ },
+ {
+  name:'Baho',
+  country:'Pyrénées-Orientales|Pyrénées-Orientales|Східні Піренеї',
+  lat:42.7003,lng:2.8225,zoom:12,kind:'expo',
+  sub:'Printemps des Arts · 2026|Printemps des Arts · 2026|Printemps des Arts · 2026',
+  note:'Exposition printanière à Baho, aux portes de Perpignan, autour des fleurs, portraits et paysages du Sud.|Spring exhibition in Baho near Perpignan featuring florals, portraits, and southern landscapes.|Весняна виставка в Бао біля Перпіньяна.',
+  img:'assets/img/nadia-bodnar-printemps-des-arts-baho-2026.jpg',
+  works:[],path:'expos'
+ },
+ {
+  name:'Perpignan',
+  country:'Pyrénées-Orientales|Pyrénées-Orientales|Східні Піренеї',
+  lat:42.6947,lng:2.8956,zoom:13,kind:'expo',
+  sub:'Palais des Rois de Majorque · 2024|Palace of the Kings of Majorca · 2024|Палац королів Майорки · 2024',
+  note:'Exposition « Balade ensoleillée » dans l’écrin historique du Palais des Rois de Majorque, sujet également peint à l’aquarelle.|"Balade ensoleillée" exhibition inside the historic Palace of the Kings of Majorca — also painted in watercolour.|Виставка «Сонячна прогулянка» в історичному Палаці королів Майорки.',
+  img:'6_Salons_Vernissages_Expositions/Perpignan_Palais des Rois de Majorque 2024/public-vernissage-palais-rois-majorque.jpg',
+  works:[98],path:'expos'
+ },
+ {
+  name:'Collioure',
+  country:'Côte Vermeille, France|Côte Vermeille, France|Вермійонське узбережжя',
+  lat:42.5256,lng:3.0825,zoom:13,kind:'paint',
+  sub:'Port, clocher & barques catalanes · 4 aquarelles|Harbour, bell tower & Catalan boats · 4 watercolours|Порт, дзвіниця й каталонські човни · 4 акварелі',
+  note:'Perle de la Côte Vermeille chère aux peintres : son clocher dans la mer, ses barques catalanes et ses bleus méditerranéens.|Jewel of the Côte Vermeille beloved by painters: its seaside bell tower, Catalan boats, and Mediterranean blues.|Перлина Вермійонського узбережжя: дзвіниця, каталонські човни й середземноморська блакить.',
+  img:'assets/img/optimized/paysage-aquarelle-02-collioure-clocher-port-voilier-26f1df73d3-640.webp',
+  works:[80,83,87,90],path:'art/80',cta:'Voir l’œuvre|View artwork|Дивитися роботу'
+ }
+]
+const kindLabels={
+ origin:'Atelier & origines|Studio & origins|Витоки й майстерня',
+ expo:'Exposition|Exhibition|Виставка',
+ paint:'Lieu peint|Painted place|Місце в акварелі'
+}
+function ensureLeaflet(){
+ if(window.L)return Promise.resolve(window.L)
+ if(window.__leafletReady)return window.__leafletReady
+ window.__leafletReady=new Promise((resolve,reject)=>{
+  if(!$('#leaflet-css')){
+   const l=document.createElement('link')
+   l.id='leaflet-css';l.rel='stylesheet';l.href='studio/leaflet.min.css'
+   document.head.append(l)
+  }
+  const s=document.createElement('script')
+  s.src='studio/leaflet.min.js'
+  s.onload=()=>resolve(window.L)
+  s.onerror=reject
+  document.head.append(s)
+ })
+ return window.__leafletReady
+}
 function travel(){
- return '<p>'+T('Étapes du parcours · carte schématique|Selected stops · schematic map|Схема маршруту')+'</p><div class="journey"><div class="fold"><svg preserveAspectRatio="none" viewBox="0 0 1000 500"><path fill="#b9d1cd" d="M0 460Q350 490 440 310T740 270L1000 440V500H0Z"/><path fill="none" stroke="#984c34" stroke-width="4" stroke-dasharray="10 10" d="M875 140 Q530 -15 135 108 T430 222L331 273 243 344 80 345 320 410"/></svg>'+places.map(([s,x,y],i)=>'<button data-place="'+i+'" style="left:'+x/10+'%;top:'+y/5+'%">'+s+'</button>').join('')+'</div><div id="stop"></div></div>'
+ const fmt=i=>String(i+1).padStart(2,'0')
+ return '<p class="atlas-lead">'+T('De Kossiv aux Pyrénées-Orientales : explorez la carte interactive des ateliers, expositions et lieux peints à l’aquarelle.|From Kosiv to the Pyrénées-Orientales: explore the interactive map of studios, exhibitions, and painted places.|Від Косова до Східних Піренеїв: інтерактивна карта майстерень, виставок і місць акварелей.')+'</p>'
+ +'<div class="atlas-bar">'
+ +'<div class="atlas-views" role="group" aria-label="'+T('Cadrage de la carte|Map view|Огляд карти')+'">'
+ +'<button type="button" class="atlas-pill on" data-view="europe">'+T('Europe · Parcours|Europe · Full route|Європа · Маршрут')+'</button>'
+ +'<button type="button" class="atlas-pill" data-view="france">'+T('France|France|Франція')+'</button>'
+ +'<button type="button" class="atlas-pill" data-view="roussillon">'+T('Roussillon & Occitanie|Roussillon & Occitania|Руссільйон')+'</button>'
+ +'</div>'
+ +'<div class="atlas-legend">'
+ +'<span class="lg-origin"><i></i>'+T(kindLabels.origin)+'</span>'
+ +'<span class="lg-expo"><i></i>'+T(kindLabels.expo)+'</span>'
+ +'<span class="lg-paint"><i></i>'+T(kindLabels.paint)+'</span>'
+ +'<button type="button" class="atlas-pill atlas-style" id="atlasStyle" aria-pressed="false">'+T('Relief|Topo relief|Рельєф')+'</button>'
+ +'</div></div>'
+ +'<div class="journey">'
+ +'<div class="atlas-col">'
+ +'<div class="atlas-stage"><div id="atlas-map" aria-label="'+T('Carte interactive du parcours de Nadia Bodnar|Interactive map of Nadia Bodnar’s journey|Інтерактивна карта маршруту Надії Боднар')+'"></div></div>'
+ +'<div class="atlas-steps" role="tablist" aria-label="'+T('Étapes du parcours|Journey stops|Етапи маршруту')+'">'+places.map((p,i)=>'<button type="button" role="tab" class="atlas-step kind-'+p.kind+'" data-place="'+i+'"><b>'+fmt(i)+'</b> '+T(p.name)+'</button>').join('')+'</div>'
+ +'</div>'
+ +'<aside id="stop" aria-live="polite"></aside>'
+ +'</div>'
 }
 function atlasMap(){
- all('[data-place]').forEach((el,i)=>el.onclick=()=>{
- const [s,x,y,d,img,path]=places[i]
- $('#stop').innerHTML='<img src="'+img+'" alt=""><h3>'+s+'</h3><p>'+d+'</p>'+action(path,path==='about'?artist:expo)
- all('[data-place]').forEach(a=>a.classList.toggle('here',a===el))
- if(motion)gsap.from('#stop',{opacity:0,y:12})
+ const host=$('#atlas-map')
+ if(!host)return
+ host.innerHTML='<div class="atlas-loading">'+T('Chargement de la carte…|Loading map…|Завантаження карти…')+'</div>'
+ let alive=true,map,mo
+ cleanup.push(()=>{alive=false;if(mo)mo.disconnect();if(map){map.remove();map=null}})
+ ensureLeaflet().then(L=>{
+  if(!alive||!host.isConnected)return
+  host.innerHTML=''
+  map=L.map(host,{zoomControl:true,scrollWheelZoom:true,minZoom:3,maxZoom:17,worldCopyJump:true})
+  const tiles={
+   light:'https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png',
+   dark:'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png',
+   topo:'https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}',
+   osm:'https://tile.openstreetmap.org/{z}/{x}/{y}.png'
+  }
+  const attr={
+   carto:'&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions" target="_blank" rel="noopener">CARTO</a>',
+   topo:'Tiles &copy; Esri &mdash; Esri, Garmin, USGS, NPS',
+   osm:'&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'
+  }
+  let tileLayer,topoMode=false,fallbackUsed=false
+  function setBaseLayer(){
+   if(tileLayer)map.removeLayer(tileLayer)
+   const dark=body.classList.contains('dark')
+   const url=topoMode?tiles.topo:fallbackUsed?tiles.osm:(dark?tiles.dark:tiles.light)
+   const attribution=topoMode?attr.topo:fallbackUsed?attr.osm:attr.carto
+   const opts={attribution,maxZoom:18}
+   if(!topoMode&&!fallbackUsed)opts.subdomains='abcd'
+   tileLayer=L.tileLayer(url,opts).addTo(map)
+   host.classList.toggle('topo',topoMode)
+   let errs=0
+   tileLayer.on('tileerror',()=>{
+    errs++
+    if(errs>=3&&!topoMode&&!fallbackUsed){fallbackUsed=true;setBaseLayer()}
+   })
+  }
+  setBaseLayer()
+  mo=new MutationObserver(()=>{if(!topoMode)setBaseLayer()})
+  mo.observe(body,{attributes:true,attributeFilter:['class']})
+  const styleBtn=$('#atlasStyle')
+  if(styleBtn)styleBtn.onclick=()=>{
+   topoMode=!topoMode
+   styleBtn.classList.toggle('on',topoMode)
+   styleBtn.setAttribute('aria-pressed',String(topoMode))
+   setBaseLayer()
+  }
+  // Curved route segments from Kossiv to France & Occitanie
+  function curvePoints(a,b,bend){
+   const pts=[],n=28
+   const midLat=(a[0]+b[0])/2+bend,midLng=(a[1]+b[1])/2
+   for(let k=0;k<=n;k++){
+    const t=k/n,mt=1-t
+    pts.push([mt*mt*a[0]+2*mt*t*midLat+t*t*b[0],mt*mt*a[1]+2*mt*t*midLng+t*t*b[1]])
+   }
+   return pts
+  }
+  const routeIdx=[0,1,2,3,4,5,6,7,8,9]
+  const arcCoords=[]
+  for(let k=0;k<routeIdx.length-1;k++){
+   const a=places[routeIdx[k]],b=places[routeIdx[k+1]]
+   const dist=Math.hypot(a.lat-b.lat,a.lng-b.lng)
+   const bend=dist>10?2.6:dist>2?0.35:0.04
+   const seg=curvePoints([a.lat,a.lng],[b.lat,b.lng],bend)
+   arcCoords.push(...(k?seg.slice(1):seg))
+  }
+  L.polyline(arcCoords,{color:'#91432d',weight:2.4,opacity:0.65,dashArray:'7 7',interactive:false}).addTo(map)
+  // Custom markers
+  const markers=places.map((p,i)=>{
+   const icon=L.divIcon({
+    className:'atlas-pin kind-'+p.kind,
+    html:'<span class="pin-dot"></span><span class="pin-label">'+T(p.name)+'</span>',
+    iconSize:[24,24],
+    iconAnchor:[12,12]
+   })
+   const m=L.marker([p.lat,p.lng],{icon,title:T(p.name)}).addTo(map)
+   m.on('click',()=>selectPlace(i,true))
+   return m
+  })
+  const views={
+   europe:L.latLngBounds(places.map(p=>[p.lat,p.lng])),
+   france:L.latLngBounds(places.slice(1).map(p=>[p.lat,p.lng])),
+   roussillon:L.latLngBounds(places.slice(4).map(p=>[p.lat,p.lng]))
+  }
+  function setView(name,animate){
+   const b=views[name];if(!b)return
+   all('.atlas-views .atlas-pill').forEach(el=>el.classList.toggle('on',el.dataset.view===name))
+   const pad=innerWidth<850?[36,36]:[54,54]
+   if(animate&&motion)map.flyToBounds(b,{padding:pad,duration:0.9,maxZoom:12})
+   else map.fitBounds(b,{padding:pad,maxZoom:12})
+  }
+  all('.atlas-views .atlas-pill').forEach(el=>el.onclick=()=>setView(el.dataset.view,true))
+  let current=0
+  function fmtCoord(v,pos,neg){return Math.abs(v).toFixed(2)+'° '+(v>=0?pos:neg)}
+  function selectPlace(i,fly){
+   current=(i+places.length)%places.length
+   const p=places[current]
+   all('.atlas-step').forEach((el,idx)=>{
+    const on=idx===current
+    el.classList.toggle('here',on)
+    el.setAttribute('aria-selected',String(on))
+    if(on)el.scrollIntoView({inline:'nearest',block:'nearest',behavior:motion?'smooth':'instant'})
+   })
+   markers.forEach((m,idx)=>{
+    const el=m.getElement()
+    if(el)el.classList.toggle('active',idx===current)
+    m.setZIndexOffset(idx===current?600:0)
+   })
+   if(fly){
+    all('.atlas-views .atlas-pill').forEach(el=>el.classList.remove('on'))
+    if(motion)map.flyTo([p.lat,p.lng],p.zoom,{duration:0.95})
+    else map.setView([p.lat,p.lng],p.zoom)
+   }
+   const linked=(p.works||[]).filter(id=>works[id])
+   const thumbs=linked.length?'<div class="stop-works"><small>'+T('Aquarelles liées|Related watercolours|Пов’язані акварелі')+' ('+linked.length+')</small><div>'+linked.map(id=>'<a href="#art/'+id+'" title="'+works[id].title.replaceAll('"','&quot;')+'"><img loading="lazy" src="'+works[id].small+'" alt="'+works[id].title.replaceAll('"','&quot;')+'"></a>').join('')+'</div></div>':''
+   const ctaLabel=p.cta||(p.path==='about'?artist:expo)
+   $('#stop').innerHTML='<div class="stop-card">'
+   +'<div class="stop-media"><img src="'+p.img+'" alt="'+T(p.name)+'"></div>'
+   +'<div class="stop-meta"><span class="stop-badge kind-'+p.kind+'">'+T(kindLabels[p.kind])+'</span><span class="stop-idx">'+String(current+1).padStart(2,'0')+' / '+String(places.length).padStart(2,'0')+'</span></div>'
+   +'<h3>'+T(p.name)+'</h3>'
+   +'<div class="stop-loc">'+T(p.country)+' · <span>'+fmtCoord(p.lat,'N','S')+', '+fmtCoord(p.lng,'E','O')+'</span></div>'
+   +'<p class="stop-sub">'+T(p.sub)+'</p>'
+   +'<p class="stop-note">'+T(p.note)+'</p>'
+   +thumbs
+   +'<div class="stop-nav">'
+   +'<div class="stop-arrows"><button type="button" class="round" id="prevStop" aria-label="'+T('Étape précédente|Previous stop|Попередній етап')+'">←</button><button type="button" class="round" id="nextStop" aria-label="'+T('Étape suivante|Next stop|Наступний етап')+'">→</button></div>'
+   +action(p.path,ctaLabel)
+   +'</div></div>'
+   $('#prevStop').onclick=()=>selectPlace(current-1,true)
+   $('#nextStop').onclick=()=>selectPlace(current+1,true)
+   if(motion)gsap.from('#stop .stop-card',{opacity:0,y:10,duration:0.35})
+  }
+  all('.atlas-step').forEach((el,i)=>el.onclick=()=>selectPlace(i,true))
+  setView('europe',false)
+  selectPlace(0,false)
+  setTimeout(()=>{if(alive&&map)map.invalidateSize()},250)
+ }).catch(()=>{
+  if(alive&&host.isConnected)host.innerHTML='<div class="atlas-loading">'+T('Impossible de charger la carte interactive.|Unable to load the interactive map.|Не вдалося завантажити карту.')+'</div>'
  })
- $('[data-place]').click()
 }
 function styling(id){
  const range=(key,label,min,max,val)=>'<label>'+T(label)+'<input type="range" id="'+key+'" min="'+min+'" max="'+max+'" value="'+val+'"></label>'

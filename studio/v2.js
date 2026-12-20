@@ -81,6 +81,17 @@ function chrome(){
 
  $('#night').textContent=body.classList.contains('dark')?'☀':'☾'
 
+ let hl=$('header .header-lang')
+ if(!hl&&$('header aside')){
+  hl=document.createElement('div');hl.className='header-lang';hl.setAttribute('role','group')
+  hl.innerHTML=['FR','EN','UA'].map((c,i)=>'<button type="button" data-lang="'+i+'" aria-label="'+c+'">'+c+'</button>').join('')
+  $('header aside').append(hl)
+ }
+ if(hl){
+  hl.setAttribute('aria-label',T('Langue|Language|Мова'))
+  hl.querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-pressed',String(i===lang)))
+ }
+
  sync()
 
 }
@@ -488,7 +499,7 @@ function render(){
  else{
   museumLoading??=new Promise((resolve,reject)=>{
     const script=document.createElement('script')
-    script.src='studio/museum.js?v=20261220';script.onload=resolve;script.onerror=reject;document.head.append(script)
+    script.src='studio/museum.js?v=20261221';script.onload=resolve;script.onerror=reject;document.head.append(script)
   })
   museumLoading.then(start).catch(()=>{
     museumLoading=null
@@ -521,9 +532,9 @@ function render(){
 
 
 
+window.setSiteLang=n=>{if(![0,1,2].includes(n))return;lang=n;keep('lang',lang);chrome();document.title='Nadia Bodnar · '+T('Aquarelles|Watercolours|Акварелі')}
+
 function transition(){
-
-
 
  if(!motion)return render()
 
@@ -545,11 +556,13 @@ function transition(){
 
  v.style.backgroundColor=palettes[idx]?.[1]||'#315362'
 
+ v.style.opacity='1'
+
  v.style.clipPath='circle(0% at '+origin+')'
 
- gsap.to(v,{clipPath:'circle(150% at '+origin+')',duration:.38,ease:'power2.in',onComplete:()=>{
+ gsap.to(v,{clipPath:'circle(150% at '+origin+')',duration:.34,ease:'power2.in',onComplete:()=>{
 
- render();gsap.to(v,{clipPath:'circle(0% at 0% 0%)',duration:.6,ease:'power2.out'})
+ render();gsap.to(v,{opacity:0,duration:.38,ease:'power2.out',onComplete:()=>{v.style.clipPath='circle(0% at 50% 50%)';v.style.opacity='1'}})
 
  }})
 

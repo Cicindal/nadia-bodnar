@@ -205,9 +205,15 @@ body:has(.frame){overflow:hidden}
 .socials--menu{margin-top:26px}
 .socials--inline{margin-left:auto}
 .social-pill{padding:9px 15px;font-size:13px;gap:8px;border-color:var(--line)}
+.socials--hero .social-pill{background:color-mix(in srgb,var(--p) 84%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-color:color-mix(in srgb,var(--i) 28%,transparent);box-shadow:0 2px 10px #182b3814}
+.socials--hero .social-pill:hover{background:var(--i);color:var(--p);border-color:var(--i)}
 .menuPanel .social-pill{display:inline-flex;font:13px/1.2 Sans,'Manrope',sans-serif;padding:9px 15px}
 .menuPanel .social-pill:hover{font-style:normal}
 .card-meta{margin-top:6px;font:12px/1.4 Sans,'Manrope',sans-serif;opacity:.75;display:flex;flex-wrap:wrap;align-items:center;gap:6px}
 .badge-sold{color:var(--a);font-weight:600;letter-spacing:.08em;text-transform:uppercase;font-size:11px}
 .contact-lead{max-width:620px;margin:0 0 24px;opacity:.85}
-@media(max-width:900px){.socials--inline{margin-left:0}.socials--hero{margin-top:12px;gap:6px}.social-pill{padding:8px 12px;font-size:12px}}
+.header-lang{display:inline-flex;align-items:center;gap:2px;padding:2px;border:1px solid var(--line);border-radius:999px;opacity:.68;transition:opacity .25s,border-color .25s;background:color-mix(in srgb,var(--p) 72%,transparent)}
+.header-lang:hover,.header-lang:focus-within{opacity:1;border-color:color-mix(in srgb,var(--i) 40%,transparent)}
+.header-lang button{min-height:26px;min-width:26px;padding:3px 7px;border-radius:999px;font:600 10.5px/1 Sans,'Manrope',sans-serif;letter-spacing:.08em;color:var(--i);opacity:.72}
+.header-lang button[aria-pressed=true]{background:var(--i);color:var(--p);opacity:1}
+@media(max-width:900px){aside{gap:10px}.brand{font-size:36px}.header-lang{padding:2px;gap:1px}.header-lang button{min-height:24px;min-width:22px;padding:3px 5px;font-size:9.5px}.socials--inline{margin-left:0}.socials--hero{margin-top:12px;gap:6px}.social-pill{padding:8px 12px;font-size:12px}}
