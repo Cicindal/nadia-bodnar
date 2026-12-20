@@ -266,7 +266,7 @@ function travel(){
  +'<span class="lg-origin"><i></i>'+T(kindLabels.origin)+'</span>'
  +'<span class="lg-expo"><i></i>'+T(kindLabels.expo)+'</span>'
  +'<span class="lg-paint"><i></i>'+T(kindLabels.paint)+'</span>'
- +'<button type="button" class="atlas-pill atlas-style" id="atlasStyle" aria-pressed="false">'+T('Relief|Topo relief|Рельєф')+'</button>'
+ +'<button type="button" class="atlas-pill atlas-style" id="atlasStyle" aria-pressed="false">'+T('Plan rues · OSM|Street map · OSM|Карта вулиць')+'</button>'
  +'</div></div>'
  +'<div class="journey">'
  +'<div class="atlas-col">'
@@ -287,40 +287,33 @@ function atlasMap(){
   host.innerHTML=''
   map=L.map(host,{zoomControl:true,scrollWheelZoom:true,minZoom:3,maxZoom:17,worldCopyJump:true})
   const tiles={
-   light:'https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png',
-   dark:'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png',
    topo:'https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}',
    osm:'https://tile.openstreetmap.org/{z}/{x}/{y}.png'
   }
   const attr={
-   carto:'&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions" target="_blank" rel="noopener">CARTO</a>',
    topo:'Tiles &copy; Esri &mdash; Esri, Garmin, USGS, NPS',
    osm:'&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'
   }
-  let tileLayer,topoMode=false,fallbackUsed=false
+  let tileLayer,osmMode=false,fallbackUsed=false
   function setBaseLayer(){
    if(tileLayer)map.removeLayer(tileLayer)
-   const dark=body.classList.contains('dark')
-   const url=topoMode?tiles.topo:fallbackUsed?tiles.osm:(dark?tiles.dark:tiles.light)
-   const attribution=topoMode?attr.topo:fallbackUsed?attr.osm:attr.carto
-   const opts={attribution,maxZoom:18}
-   if(!topoMode&&!fallbackUsed)opts.subdomains='abcd'
-   tileLayer=L.tileLayer(url,opts).addTo(map)
-   host.classList.toggle('topo',topoMode)
+   const useOsm=osmMode||fallbackUsed
+   const url=useOsm?tiles.osm:tiles.topo
+   const attribution=useOsm?attr.osm:attr.topo
+   tileLayer=L.tileLayer(url,{attribution,maxZoom:18}).addTo(map)
+   host.classList.toggle('osm',useOsm)
    let errs=0
    tileLayer.on('tileerror',()=>{
     errs++
-    if(errs>=3&&!topoMode&&!fallbackUsed){fallbackUsed=true;setBaseLayer()}
+    if(errs>=3&&!useOsm){fallbackUsed=true;setBaseLayer()}
    })
   }
   setBaseLayer()
-  mo=new MutationObserver(()=>{if(!topoMode)setBaseLayer()})
-  mo.observe(body,{attributes:true,attributeFilter:['class']})
   const styleBtn=$('#atlasStyle')
   if(styleBtn)styleBtn.onclick=()=>{
-   topoMode=!topoMode
-   styleBtn.classList.toggle('on',topoMode)
-   styleBtn.setAttribute('aria-pressed',String(topoMode))
+   osmMode=!osmMode
+   styleBtn.classList.toggle('on',osmMode)
+   styleBtn.setAttribute('aria-pressed',String(osmMode))
    setBaseLayer()
   }
   // Curved route segments from Kossiv to France & Occitanie

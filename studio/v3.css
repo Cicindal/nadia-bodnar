@@ -47,9 +47,8 @@ body.dark .atlas-stage{background:#16242e;box-shadow:0 22px 48px #00000045}
 .atlas-loading{height:100%;display:grid;place-items:center;font:14px Sans;opacity:.7}
 #atlas-map.leaflet-container{background:#dce5e8}
 body.dark #atlas-map.leaflet-container{background:#152028}
-#atlas-map .leaflet-tile-pane{filter:sepia(.1) saturate(.92) contrast(.99)}
-body.dark #atlas-map:not(.topo) .leaflet-tile-pane{filter:none}
-#atlas-map.topo .leaflet-tile-pane{filter:sepia(.06) saturate(.95)}
+#atlas-map .leaflet-tile-pane{filter:sepia(.08) saturate(.94) contrast(.99)}
+body.dark #atlas-map .leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) brightness(.88) contrast(.92) sepia(.12)}
 .leaflet-container img{max-width:none!important;max-height:none!important}
 .leaflet-container a,.leaflet-container button{transition:none}
 .leaflet-control-zoom{border:1px solid var(--line)!important;border-radius:10px!important;overflow:hidden;box-shadow:0 4px 16px #182b381f!important}
