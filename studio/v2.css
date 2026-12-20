@@ -5,15 +5,16 @@
 *{box-sizing:border-box}
 :root{--p:#f8f5ed;--i:#182b38;--a:#91432d;--e:5vw;--line:color-mix(in srgb,currentColor 24%,transparent)}
 body.dark{--p:#13212a;--i:#f6eee3;--a:#e5ad84;color-scheme:dark}
-body{margin:0;color:var(--i);background:var(--p);font:15px/1.6 Sans,sans-serif;transition:background .55s,color .55s;overflow-x:hidden}
+body{margin:0;color:var(--i);background:var(--p);font:15px/1.6 Sans,'Manrope',sans-serif;transition:background .55s,color .55s;overflow-x:hidden}
 body:after{content:'';position:fixed;inset:0;background:url(grain.svg);opacity:.17;mix-blend-mode:multiply;pointer-events:none;z-index:20}
 button,a,select{cursor:pointer;border:none;background:none;color:inherit;text-decoration:none;padding:0;font:inherit;touch-action:manipulation}
 button,a{transition:color .25s,background .3s,scale .35s}
 button:hover,a:hover{color:var(--a)}
+button:focus-visible,a:focus-visible,select:focus-visible{outline:2px solid var(--a);outline-offset:3px}
 button:active{scale:.95}
 img,canvas{display:block;max-width:100%}
 h1,h2,h3,p,figure{margin:0}
-h1,h2,h3{font:normal clamp(52px,7vw,136px)/.98 Art,serif;letter-spacing:-.05em;text-wrap:balance}
+h1,h2,h3{font:normal clamp(52px,7vw,136px)/.98 Art,'Cormorant Garamond',serif;letter-spacing:-.05em;text-wrap:balance}
 h3{font-size:clamp(26px,3vw,54px)}
 header,aside,nav,.row,.foot,.steps,#dock,.action{display:flex;align-items:center;gap:22px}
 header{height:86px;padding:0 var(--e);position:fixed;inset:0 0 auto;z-index:12;justify-content:space-between;font-size:14px;transition:background .4s}
@@ -198,3 +199,15 @@ body:has(.frame){overflow:hidden}
 @media(max-width:620px){.tour .shortcuts{width:min(94%,365px);flex-wrap:wrap;bottom:78px;border-radius:22px}.shortcuts button{font-size:12px;padding:9px 12px}}
 @media(max-height:520px){.tour .shortcuts{bottom:59px;width:max-content;max-width:98%}.shortcuts button{padding:6px 9px}.tour .bar{bottom:8px}}
 @media(max-width:620px) and (min-height:521px){.shortcuts button{min-width:28%}}
+.socials{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.socials--hero{margin-top:18px;pointer-events:auto}
+.socials--footer{justify-content:center;margin-top:22px}
+.socials--menu{margin-top:26px}
+.socials--inline{margin-left:auto}
+.social-pill{padding:9px 15px;font-size:13px;gap:8px;border-color:var(--line)}
+.menuPanel .social-pill{display:inline-flex;font:13px/1.2 Sans,'Manrope',sans-serif;padding:9px 15px}
+.menuPanel .social-pill:hover{font-style:normal}
+.card-meta{margin-top:6px;font:12px/1.4 Sans,'Manrope',sans-serif;opacity:.75;display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.badge-sold{color:var(--a);font-weight:600;letter-spacing:.08em;text-transform:uppercase;font-size:11px}
+.contact-lead{max-width:620px;margin:0 0 24px;opacity:.85}
+@media(max-width:900px){.socials--inline{margin-left:0}.socials--hero{margin-top:12px;gap:6px}.social-pill{padding:8px 12px;font-size:12px}}
