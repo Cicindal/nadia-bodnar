@@ -207,3 +207,12 @@ body.dark .stop-badge.kind-paint{color:#7ec5cf}
 .art-note{margin:18px 0 22px;padding:14px 18px;border-left:2px solid var(--a);background:color-mix(in srgb,var(--i) 3.5%,var(--p));border-radius:0 10px 10px 0}
 .art-note small{display:block;margin-bottom:6px}
 .art-note p{margin:0!important;font-size:14.5px;line-height:1.65;opacity:.92}
+.faq{padding:56px 0 0;max-width:780px}
+.faq h2{font-size:clamp(30px,4vw,56px);margin:10px 0 26px}
+.faq details{border-top:1px solid var(--line);padding:16px 0}
+.faq details:last-child{border-bottom:1px solid var(--line)}
+.faq summary{cursor:pointer;font:500 17px/1.35 Art,Georgia,serif;font-size:clamp(20px,2vw,26px);list-style:none;display:flex;align-items:center;justify-content:space-between;gap:14px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:after{content:'+';font:300 24px/1 Sans;color:var(--a);flex-shrink:0}
+.faq details[open] summary:after{content:'−'}
+.faq details p{margin:12px 0 0;font-size:14.5px;line-height:1.6;opacity:.88;max-width:65ch}
