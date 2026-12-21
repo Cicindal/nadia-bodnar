@@ -1,9 +1,0 @@
-NADIA BODNAR — V3 · Aperçu privé
-Extraire tout le dossier. Ouvrir index.html dans Chrome ou Edge. mobile.html simule un écran étroit.
-Les liens internes #colors, #match, #map, #paint et #wall/2 sont disponibles dans le menu ou les fiches.
-La galerie 3D accepte une molette, les touches 1–5, les gestes et les flèches. Dans Libre, utiliser la commande tactile ou ZQSD / WASD. Guidée avance toutes les 5,5 secondes hors commentaire. La voix utilise les synthèses vocales disponibles sur l’appareil.
-Le bouton Voir chez soi ouvre 12 décors illustratifs générés et l’import de photos locales. Pour la taille, indiquer en cm la largeur du champ photographié au niveau du mur. La perspective se règle à la main. Le montage est indicatif, surtout si les mesures manquent. La caméra requiert un navigateur compatible et une autorisation. Aucune photo personnelle n’est envoyée par l’application.
-Les œuvres utilisent une vue plein écran sans contrôle de zoom. Ce réglage ne bloque pas la fonction d’accessibilité du navigateur et ne protège pas les fichiers contre la copie.
-Les voix, les performances et les effets varient selon le matériel. Sans WebGL, la galerie passe à plat. La signature est typographique. La carte est schématique. Les titres originaux sont conservés.
-Cette version est hors ligne. Les statistiques sont neutralisées et les pages portent noindex. Les liens de partage pointent sur les fiches publiques existantes. Pour une future publication, réactiver les balises d’indexation et Umami, déclarer sitemap-images.xml et sitemap-art.xml et vérifier les liens de partage. Le nom de domaine public n’est pas inclus dans le ZIP.
-
