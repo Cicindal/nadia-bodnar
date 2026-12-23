@@ -24,7 +24,7 @@ const link=(href,label,cl='')=>routeToFile[href]?'<a class="'+cl+'" href="'+rout
 
 const action=(href,label)=>link(href,T(label)+' <b>↗</b>','action')
 
-const pic=(i,cls='')=>'<img class="'+cls+'" loading="lazy" decoding="async" src="'+works[i].thumb+'" srcset="'+works[i].small+' 320w, '+works[i].thumb+' 640w" sizes="(max-width:900px) 46vw, 30vw" width="'+works[i].w+'" height="'+works[i].h+'" alt="'+(works[i].alt||works[i].title).replaceAll('"','&quot;')+'">'
+const pic=(i,cls='')=>'<img class="'+cls+'" loading="lazy" decoding="async" src="'+works[i].thumb+'" srcset="'+works[i].small+' 320w, '+works[i].thumb+' 640w" sizes="(max-width:900px) 46vw, 30vw" width="'+works[i].w+'" height="'+works[i].h+'" alt="'+artworkAlt(works[i]).replaceAll('"','&quot;')+'">'
 
 const nums=g=>g===5?recent:works.slice(groups[g],groups[g+1]).map(w=>w.id)
 
@@ -34,7 +34,7 @@ const socials=(cls='')=>'<div class="socials '+cls+'" aria-label="'+T('Profils e
 
 const cardMeta=w=>{const bits=[w.dimensions,w.sold?'<span class="badge-sold">'+T('Vendu|Sold|Продано')+'</span>':w.price].filter(Boolean);return bits.length?'<div class="card-meta">'+bits.join(' · ')+'</div>':''}
 
-function cards(ids){return '<div class="grid">'+ids.map(i=>'<article class="card"><a data-show="'+i+'" href="'+['','en-','uk-'][lang]+works[i].url+'">'+pic(i)+'<h3>'+works[i].title+'</h3>'+cardMeta(works[i])+'</a>'+savedButton(i)+'</article>').join('')+'</div>'}
+function cards(ids){return '<div class="grid">'+ids.map(i=>'<article class="card"><a data-show="'+i+'" href="'+['','en-','uk-'][lang]+works[i].url+'">'+pic(i)+'<h3>'+artworkTitle(works[i])+'</h3>'+cardMeta(works[i])+'</a>'+savedButton(i)+'</article>').join('')+'</div>'}
 
 function toast(msg){$('#tip').textContent=msg;gsap.fromTo('#tip',{opacity:1},{opacity:0,delay:1.9,duration:.3,overwrite:true})}
 
@@ -242,7 +242,7 @@ if(matchMedia('(pointer:fine)').matches){
 }
 const landing=()=>`<div class="cover">
 
-<div class="heroart"><img fetchpriority="high" decoding="async" src="${works[14].src}" alt="${works[14].title}"><canvas></canvas></div>
+<div class="heroart"><img fetchpriority="high" decoding="async" src="${works[14].src}" alt="${artworkTitle(works[14])}"><canvas></canvas></div>
 
 <div class="intro"><small>${T('Artiste aquarelliste|Watercolour artist|Художниця-акварелістка')}</small><h1>Nadia<br><em>Bodnar</em></h1>
 
@@ -296,9 +296,9 @@ function mountHome(){
 
  const i=[14,81,17,79][current],w=works[i]
 
- image.src=w.src;image.alt=w.title
+ image.src=w.src;image.alt=artworkTitle(w)
 
- $('.caption').href='#art/'+i;$('.caption').innerHTML='<div><span class="small">'+T(labels[group(i)])+'</span><strong>'+w.title+'</strong></div><div class="round">↗</div>'
+ $('.caption').href='#art/'+i;$('.caption').innerHTML='<div><span class="small">'+T(labels[group(i)])+'</span><strong>'+artworkTitle(w)+'</strong></div><div class="round">↗</div>'
 
  $('output').textContent='0'+(current+1)
 
@@ -368,11 +368,11 @@ function detail(i){
 
  const related=nums(g).filter(j=>j!==i).sort((a,b)=>distance(i,a)-distance(i,b)).slice(0,3)
 
- const safeAlt=(w.alt||w.title).replaceAll('"','&quot;')
+ const safeAlt=artworkAlt(w).replaceAll('"','&quot;')
 
  return `<div class="page"><div class="detail"><figure style="position:relative"><img src="${w.src}" srcset="${w.thumb} 640w, ${w.src} ${w.w}w" sizes="(max-width:900px) 92vw, 50vw" decoding="async" alt="${safeAlt}" id="large">${savedButton(i)}</figure><div>
 
- ${link('collection/'+g,'← '+T(labels[g]),'label')}<h1>${w.title}</h1>
+ ${link('collection/'+g,'← '+T(labels[g]),'label')}<h1>${artworkTitle(w)}</h1>
 
  ${w.series?'<p class="small">'+w.series+'</p>':''}
 
@@ -428,7 +428,7 @@ function pageFor(path,id){
 
  const ids=route.endsWith('/all')?favs:works[id]?[id]:[]
 
- const names=ids.map(i=>works[i].title).join(', ')
+ const names=ids.map(i=>artworkTitle(works[i])).join(', ')
 
  return title(contact)+'<p class="contact-lead">'+T('Rivesaltes, France · Pour un achat, une commande, une demande d’information ou une proposition d’exposition.|Rivesaltes, France · For a purchase, commission, enquiry or exhibition proposal.|Рівезальт, Франція · Для придбання, замовлення, запиту або пропозиції виставки.')+'</p>'+(names?'<h3>'+names+'</h3>':'')+'<div class="row"><a class="action primary" href="mailto:nadinebodnar67@gmail.com?subject='+encodeURIComponent(T('Demande de renseignements|Enquiry|Запит'))+'&body='+encodeURIComponent(names)+'">E-mail ↗</a><a class="action" href="https://www.instagram.com/nadiabodnarfrance/" target="_blank" rel="noopener noreferrer">Instagram ↗</a><a class="action" href="https://www.artsper.com/fr/artistes-contemporains/france/128556/nadia-bodnar" target="_blank" rel="noopener noreferrer">Artsper ↗</a><a class="action" href="https://www.artmajeur.com/nadia-bodnar" target="_blank" rel="noopener noreferrer">Artmajeur ↗</a></div>'+cards(ids)+`<section class="faq"><small>${T('Questions fréquentes|FAQ|Часті запитання')}</small><h2>${T('Informations pratiques|Practical details|Корисна інформація')}</h2><details><summary>${T('Comment acquérir une aquarelle originale ?|How can I acquire an original watercolour?|Як придбати оригінальну акварель?')}</summary><p>${T('Écrivez directement à l’artiste par e-mail (nadinebodnar67@gmail.com) en indiquant le titre de l’œuvre, ou passez par ses profils officiels Artsper et Artmajeur.|Write directly to the artist by email (nadinebodnar67@gmail.com) with the artwork title, or browse her official Artsper and Artmajeur profiles.|Напишіть художниці на nadinebodnar67@gmail.com, вказавши назву роботи, або скористайтеся офіційними сторінками Artsper та Artmajeur.')}</p></details><details><summary>${T('Les œuvres sont-elles signées et authentifiées ?|Are the paintings signed and authenticated?|Чи підписані роботи?')}</summary><p>${T('Oui, chaque aquarelle originale est signée à la main par Nadia Bodnar et remise avec les informations nécessaires à sa conservation.|Yes, every original watercolour is hand-signed by Nadia Bodnar and accompanied by care and authenticity details.|Так, кожна оригінальна акварель підписана вручну Надією Боднар.')}</p></details><details><summary>${T('Peut-on commander une œuvre ou un portrait sur mesure ?|Can I commission a custom painting or portrait?|Чи можна замовити картину або портрет?')}</summary><p>${T('Oui. Envoyez votre idée, le format souhaité et vos photos de référence par e-mail pour convenir ensemble du devis et du délai.|Yes. Send your idea, preferred size and reference photos by email to agree on pricing and timing.|Так. Надішліть ідею, бажаний формат і фото на e-mail, щоб узгодити вартість і терміни.')}</p></details><details><summary>${T('Comment se passent l’encadrement et la livraison ?|How are framing and shipping handled?|Як відбуваються оформлення та доставка?')}</summary><p>${T('Les modalités d’expédition protégée (France et étranger) ou de remise en main propre à Rivesaltes (Pyrénées-Orientales) sont définies lors de notre échange par e-mail.|Protected shipping (France and abroad) or local pickup in Rivesaltes (Pyrénées-Orientales) is arranged directly by email.|Захищена доставка (Франція та за кордон) або самовивіз у Рівезальті узгоджуються електронною поштою.')}</p></details></section></div>`
 
@@ -475,7 +475,7 @@ function render(){
 
  chrome();main.innerHTML=pageFor(path,id);mountExtra(path);if(path==='wall'){track3('wall',{work:id});wallStudio(id)};scrollTo(0,0);sync()
 
- document.title=(path==='art'?works[id].title+' · ':'')+'Nadia Bodnar · '+T('Aquarelles|Watercolours|Акварелі')
+ document.title=(path==='art'?artworkTitle(works[id])+' · ':'')+'Nadia Bodnar · '+T('Aquarelles|Watercolours|Акварелі')
 
  if(trackedInitial&&typeof window.umami?.track==='function')window.umami.track(p=>({...p,url:'/'+(route==='home'?'':route),title:document.title}))
  trackedInitial=true
@@ -488,7 +488,7 @@ function render(){
 
  $('#zoom').onclick=$('#large').onclick=()=>viewer(id)
 
- $('#share').onclick=()=>send(works[id].title+' — Nadia Bodnar · https://nadia-bodnar.fr/'+(location.hostname.endsWith('nadia-bodnar.fr')?['','en-','uk-'][lang]+works[id].url:'#art/'+id))
+ $('#share').onclick=()=>send(artworkTitle(works[id])+' — Nadia Bodnar · https://nadia-bodnar.fr/'+(location.hostname.endsWith('nadia-bodnar.fr')?['','en-','uk-'][lang]+works[id].url:'#art/'+id))
 
  all('.palette button').forEach(b=>b.onclick=()=>toast(b.title))
 
@@ -503,11 +503,11 @@ function render(){
  else{
   museumLoading??=new Promise((resolve,reject)=>{
     const script=document.createElement('script')
-    script.src='studio/museum.js?v=20261224';script.onload=resolve;script.onerror=reject;document.head.append(script)
+    script.src='studio/museum.js?v=20261226-titles1';script.onload=resolve;script.onerror=reject;document.head.append(script)
   })
   museumLoading.then(start).catch(()=>{
     museumLoading=null
-    if(target.isConnected)target.innerHTML='<div class="page">'+action('art/'+id,'← '+works[id].title)+'</div>'
+    if(target.isConnected)target.innerHTML='<div class="page">'+action('art/'+id,'← '+artworkTitle(works[id]))+'</div>'
   })
  }
  }

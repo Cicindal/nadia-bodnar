@@ -22,7 +22,7 @@ function drawer(){
  panel.innerHTML='<div class="row"><h3>'+T(favorites)+'</h3>'+btn('quitFav','✕')+'</div><div class="saved"></div>'
  document.body.append(panel)
  const refresh=()=>{
- panel.querySelector('.saved').innerHTML=favs.length?favs.map(i=>'<article><a href="#art/'+i+'">'+pic(i)+'<span>'+works[i].title+'</span></a>'+savedButton(i)+'</article>').join(''):action('catalog',cat)
+ panel.querySelector('.saved').innerHTML=favs.length?favs.map(i=>'<article><a href="#art/'+i+'">'+pic(i)+'<span>'+artworkTitle(works[i])+'</span></a>'+savedButton(i)+'</article>').join(''):action('catalog',cat)
  sync()
  }
  panel.refreshFavorites=refresh;refresh();panel.showModal()
@@ -39,7 +39,7 @@ function viewer(i){
  player.onplaying=()=>duck(true);player.onpause=player.onended=player.onerror=()=>duck(false)
  function step(n){
  i=ids[(ids.indexOf(i)+n+ids.length)%ids.length]
- img.src=works[i].thumb;img.alt=works[i].title
+ img.src=works[i].thumb;img.alt=artworkTitle(works[i])
  d.querySelector('strong').textContent=img.alt
  d.querySelector('details').open=false
  d.querySelector('p').textContent=commentary[i][lang]
@@ -76,7 +76,7 @@ function ranking(quiz){
 function explore(){
  spectrum()
  const box=$('.mosaic')
- box.innerHTML=works.map(w=>'<a href="#art/'+w.id+'" title="'+w.title.replaceAll('"','&quot;')+'"><img loading="lazy" src="'+w.small+'" alt="'+w.title.replaceAll('"','&quot;')+'"></a>').join('')
+ box.innerHTML=works.map(w=>'<a href="#art/'+w.id+'" title="'+artworkTitle(w).replaceAll('"','&quot;')+'"><img loading="lazy" src="'+w.small+'" alt="'+artworkTitle(w).replaceAll('"','&quot;')+'"></a>').join('')
  const tiles=[...box.children]
  function refresh(){
  const ids=ranking(false),old=tiles.map(el=>el.getBoundingClientRect())
@@ -383,7 +383,7 @@ function atlasMap(){
     else map.setView([p.lat,p.lng],p.zoom)
    }
    const linked=(p.works||[]).filter(id=>works[id])
-   const thumbs=linked.length?'<div class="stop-works"><small>'+T('Aquarelles liées|Related watercolours|Пов’язані акварелі')+' ('+linked.length+')</small><div>'+linked.map(id=>'<a href="#art/'+id+'" title="'+works[id].title.replaceAll('"','&quot;')+'"><img loading="lazy" src="'+works[id].small+'" alt="'+works[id].title.replaceAll('"','&quot;')+'"></a>').join('')+'</div></div>':''
+   const thumbs=linked.length?'<div class="stop-works"><small>'+T('Aquarelles liées|Related watercolours|Пов’язані акварелі')+' ('+linked.length+')</small><div>'+linked.map(id=>'<a href="#art/'+id+'" title="'+artworkTitle(works[id]).replaceAll('"','&quot;')+'"><img loading="lazy" src="'+works[id].small+'" alt="'+artworkTitle(works[id]).replaceAll('"','&quot;')+'"></a>').join('')+'</div></div>':''
    const ctaLabel=p.cta||(p.path==='about'?artist:expo)
    $('#stop').innerHTML='<div class="stop-card">'
    +'<div class="stop-media"><img src="'+p.img+'" alt="'+T(p.name)+'"></div>'
@@ -411,7 +411,7 @@ function atlasMap(){
 }
 function styling(id){
  const range=(key,label,min,max,val)=>'<label>'+T(label)+'<input type="range" id="'+key+'" min="'+min+'" max="'+max+'" value="'+val+'"></label>'
- return '<div class="page wallPage"><div class="row">'+link('art/'+id,'← '+works[id].title)+'<small>'+T(room)+'</small></div><div class="styling"><canvas id="wall"></canvas><div class="tools3"><h3>'+T('Sur votre mur|On your wall|На вашій стіні')+'</h3><label class="action primary">'+T('Ma photo|My photo|Моє фото')+' ＋<input type="file" id="photo" accept="image/*" hidden></label><p>'+T('Photo traitée sur cet appareil. Déplacez le cadre au doigt.|Private on-device photo. Drag the frame.|Фото залишається на пристрої.')+'</p>'+select('decor',['Paris','Terra','Méditerranée','Oslo','Loft','Travertin','Kyoto','Bureau','Provence','Japandi','Galerie','Bohème'])+'<div class="row"><label>'+T('Cadre|Frame|Рама')+' <input type="color" value="#664531" id="rim"></label><label>'+T('Mur|Wall|Стіна')+' <input type="color" value="#ffffff" id="tint"></label></div>'+range('scale3','Largeur du tableau (%)|Width (%)|Ширина (%)',1,38,26)+range('mat3','Passe-partout|Mat|Паспарту',0,12,4)+range('border3','Baguette|Frame width|Рама',0,8,2)+range('light3','Lumière|Light|Світло',60,130,100)+range('angle3','Perspective|Perspective|Перспектива',-40,40,0)+'<label>'+T('Largeur photographiée (cm)|Scene width (cm)|Ширина (см)')+' <input id="cm" type="number" min="1" placeholder="350"></label><p id="actual"></p><div class="row">'+btn('moreArt','Ajouter une œuvre|Add artwork|Додати')+btn('removeArt','Retirer|Remove|Прибрати')+btn('saveWall','Enregistrer|Save|Зберегти')+'</div>'+action('room/'+id,'Intérieurs 3D|3D interiors|3D інтер’єри')+'</div></div></div>'
+ return '<div class="page wallPage"><div class="row">'+link('art/'+id,'← '+artworkTitle(works[id]))+'<small>'+T(room)+'</small></div><div class="styling"><canvas id="wall"></canvas><div class="tools3"><h3>'+T('Sur votre mur|On your wall|На вашій стіні')+'</h3><label class="action primary">'+T('Ma photo|My photo|Моє фото')+' ＋<input type="file" id="photo" accept="image/*" hidden></label><p>'+T('Photo traitée sur cet appareil. Déplacez le cadre au doigt.|Private on-device photo. Drag the frame.|Фото залишається на пристрої.')+'</p>'+select('decor',['Paris','Terra','Méditerranée','Oslo','Loft','Travertin','Kyoto','Bureau','Provence','Japandi','Galerie','Bohème'])+'<div class="row"><label>'+T('Cadre|Frame|Рама')+' <input type="color" value="#664531" id="rim"></label><label>'+T('Mur|Wall|Стіна')+' <input type="color" value="#ffffff" id="tint"></label></div>'+range('scale3','Largeur du tableau (%)|Width (%)|Ширина (%)',1,38,26)+range('mat3','Passe-partout|Mat|Паспарту',0,12,4)+range('border3','Baguette|Frame width|Рама',0,8,2)+range('light3','Lumière|Light|Світло',60,130,100)+range('angle3','Perspective|Perspective|Перспектива',-40,40,0)+'<label>'+T('Largeur photographiée (cm)|Scene width (cm)|Ширина (см)')+' <input id="cm" type="number" min="1" placeholder="350"></label><p id="actual"></p><div class="row">'+btn('moreArt','Ajouter une œuvre|Add artwork|Додати')+btn('removeArt','Retirer|Remove|Прибрати')+btn('saveWall','Enregistrer|Save|Зберегти')+'</div>'+action('room/'+id,'Intérieurs 3D|3D interiors|3D інтер’єри')+'</div></div></div>'
 }
 function wallStudio(id){
  if(navigator.mediaDevices?.getUserMedia){
@@ -468,7 +468,7 @@ function wallStudio(id){
  ctx.restore()
  }
  $('#saveWall').disabled=pieces.some(item=>!item.img.naturalWidth)
- $('#actual').textContent=works[active.id].title+' · '+(works[active.id].dimensions||T('Dimensions inconnues|Unknown dimensions|Розмір невідомий'))+' · '+(val('cm')?Math.round(active.scale*val('cm')/100)+' cm':T('Échelle indicative|Illustrative size|Умовний масштаб'))
+ $('#actual').textContent=artworkTitle(works[active.id])+' · '+(works[active.id].dimensions||T('Dimensions inconnues|Unknown dimensions|Розмір невідомий'))+' · '+(val('cm')?Math.round(active.scale*val('cm')/100)+' cm':T('Échelle indicative|Illustrative size|Умовний масштаб'))
  }
  function calibrate(piece){
  const info=works[piece.id],sizes=info.dimensions?.match(/\d+/g)
@@ -519,7 +519,7 @@ function wallStudio(id){
  canvas.onpointermove=e=>{if(held){const [x,y]=pos(e);active.x=Math.min(.99,Math.max(.01,x+held[0]));active.y=Math.min(.99,Math.max(.01,y+held[1]));draw()}}
  canvas.onpointerup=canvas.onpointercancel=()=>held=false
  $('#moreArt').onclick=()=>{
- const d=document.createElement('dialog');d.className='drawer';body.append(d);d.innerHTML=btn('cancelAdd','✕')+'<div class="choices">'+works.map(w=>'<button title="'+w.title.replaceAll('"','&quot;')+'">'+pic(w.id)+'</button>').join('')+'</div>';d.showModal()
+ const d=document.createElement('dialog');d.className='drawer';body.append(d);d.innerHTML=btn('cancelAdd','✕')+'<div class="choices">'+works.map(w=>'<button title="'+artworkTitle(w).replaceAll('"','&quot;')+'">'+pic(w.id)+'</button>').join('')+'</div>';d.showModal()
  all('.choices button').forEach((b,i)=>b.onclick=()=>{add(i);d.close()});$('#cancelAdd').onclick=()=>d.close();d.onclose=()=>d.remove()
  }
  $('#removeArt').onclick=()=>{if(pieces.length>1){pieces.splice(pieces.indexOf(active),1);active=pieces.at(-1);$('#scale3').value=active.scale;draw()}}
