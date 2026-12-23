@@ -9,7 +9,7 @@ base=rd(cat).split('\n// Localized artwork labels:',1)[0].rstrip()
 works=json.JSONDecoder().raw_decode(base.split('const works=',1)[1])[0]
 registry=ROOT/'scripts/artwork-titles.tsv'
 raw=registry.read_text(encoding='utf-8-sig').splitlines()
-if len(raw)!=147 or len(works)!=147: raise ValueError('Expected 147 works')
+if len(raw)!=len(works): raise ValueError('Title registry must match catalogue')
 if all(len(line.split('|'))==2 for line in raw):
     raw=[f"{w['id']}|{w['title']}|{line}" for w,line in zip(works,raw)]
     registry.write_bytes(('\n'.join(raw)+'\n').encode('utf-8'))
@@ -47,7 +47,8 @@ alt={
 135:('Illustrated cover of Between the Seret and the Dniester, with a village and people in traditional dress','Ілюстрована обкладинка «Між Серетом і Дністром» із селом та людьми в народному вбранні'),
 136:('Woman’s face surrounded by flowers, hair and foliage, black-and-white illustration by Nadia Bodnar','Жіноче обличчя серед квітів, волосся та листя — чорно-біла ілюстрація Надії Боднар'),
 137:('Eve, red-haired woman holding a telephone, watercolour by Nadia Bodnar','«Єва», рудоволоса жінка з телефоном — акварель Надії Боднар'),
-138:('Illustration, June Blues','Ілюстрація «Сині барви червня»')
+138:('Illustration, June Blues','Ілюстрація «Сині барви червня»'),
+147:('Watercolour illustration of a child, Christmas carollers and a snow-covered church in Ukraine', 'Акварельна ілюстрація: дівчинка, колядники та засніжена церква в Україні')
 }
 assert set(alt)=={w['id'] for w in works if w['alt']}
 def local_alt(i,j): return alt[i][j-1] if i in alt else titles[i][j]
@@ -104,13 +105,13 @@ for w in works:
             return '<script type="application/ld+json">'+json.dumps(data,ensure_ascii=False,separators=(',',':'))+'</script>'
         s=re.sub(r'<script type="application/ld\+json">(.*?)</script>',schema,s,flags=re.S)
         wr(target,s)
-print('Localized 147 artwork labels and 294 EN/UK static pages; unchanged French catalogue titles and pages.')
+print(f'Localized {len(works)} artwork labels and {len(works)*2} EN/UK pages.')
 # Version the JS as one compatible deployment unit. The French artwork content
 # stays verbatim; these are only asset URL query strings.
-VERSION='20261226-titles1'
+VERSION='20261223-noel1'
 for p in ROOT.glob('*.html'):
     s=rd(p)
-    s=re.sub(r'(src="studio/(?:catalog|v2|v3)\.js)(?:\?[^"]*)?(")',lambda m:m[1]+'?v='+VERSION+m[2],s)
+    s=re.sub(r'(src="studio/(?:catalog|palette|v2|v3)\.js)(?:\?[^"]*)?(")',lambda m:m[1]+'?v='+VERSION+m[2],s)
     wr(p,s)
 path=ROOT/'studio/v2.js'
 s=rd(path)

@@ -14,7 +14,7 @@ const T=(s)=>s.split('|')[lang]||s.split('|')[0]
 
 const labels=['Floral|Flowers|Квіти','Portraits|Portraits|Портрети','Paysages|Landscapes|Пейзажі','Vie citadine|City life|Місто','Illustrations|Illustrations|Ілюстрації','Derniers ajouts|New works|Новинки']
 
-const groups=[0,28,79,99,131,147],covers=[17,40,81,104,131,132],group=id=>groups.findLastIndex(i=>id>=i)
+const groups=[0,28,79,99,131,works.length],covers=[17,40,81,104,131,147],group=id=>groups.findLastIndex(i=>id>=i)
 
 const cat='Collections|Collections|Колекції',visit='Visite 3D|3D tour|3D тур',artist='L’artiste|The artist|Художниця',expo='Expositions|Exhibitions|Виставки',contact='Contact|Contact|Контакт',favorites='Favoris|Favourites|Обране',share='Partager|Share|Поділитися',home='Accueil|Home|Головна',room='Voir chez soi|In a room|В інтер’єрі'
 
@@ -126,7 +126,7 @@ $('#menu').onclick=()=>{
 
  body.classList.add('open');$('#menu').setAttribute('aria-expanded',true)
 
- const routes=[...extraRoutes,['home',home,14],['catalog',cat,17],['tour/0',visit,79],['collection/5',labels[5],131],['about',artist,40],['expos',expo,98],['favoris',favorites,81],['contact',contact,11]]
+ const routes=[...extraRoutes,['home',home,14],['catalog',cat,17],['tour/0',visit,79],['collection/5',labels[5],147],['about',artist,40],['expos',expo,98],['favoris',favorites,81],['contact',contact,11]]
 
  body.insertAdjacentHTML('beforeend','<div class="menuPanel" role="dialog" aria-modal="true" aria-label="Menu"><div>'+routes.map(([path,label])=>link(path,label)).join('')+'<div class="row" style="margin-top:24px">'+['FR','EN','UA'].map((l,i)=>'<button data-lang="'+i+'" class="action '+(i===lang?'selected':'')+'">'+l+'</button>').join('')+'</div>'+socials('socials--menu')+'</div><img src="'+works[14].thumb+'" alt=""></div>')
 
@@ -503,7 +503,7 @@ function render(){
  else{
   museumLoading??=new Promise((resolve,reject)=>{
     const script=document.createElement('script')
-    script.src='studio/museum.js?v=20261226-titles1';script.onload=resolve;script.onerror=reject;document.head.append(script)
+    script.src='studio/museum.js?v=20261223-noel1';script.onload=resolve;script.onerror=reject;document.head.append(script)
   })
   museumLoading.then(start).catch(()=>{
     museumLoading=null
