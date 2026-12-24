@@ -13,6 +13,7 @@ let lang=body.dataset.locale?Number(body.dataset.locale):saved('lang',0),favs=sa
 if(![0,1,2].includes(lang))lang=0
  favs=Array.isArray(favs)?[...new Set(favs.filter(id=>Number.isInteger(id)&&works[id]))]:[]
 const T=(s)=>s.split('|')[lang]||s.split('|')[0]
+const artistName=()=>T('Nadia Bodnar|Nadia Bodnar|Надія Боднар')
 
 const labels=['Floral|Flowers|Квіти','Portraits|Portraits|Портрети','Paysages|Landscapes|Пейзажі','Vie citadine|City life|Місто','Illustrations|Illustrations|Ілюстрації','Derniers ajouts|New works|Новинки']
 
@@ -34,7 +35,7 @@ const nums=g=>g===5?recent:works.slice(groups[g],groups[g+1]).map(w=>w.id)
 
 const savedButton=id=>'<button class="save" aria-label="'+T(favorites)+'" data-save="'+id+'">♡</button>'
 
-const socials=(cls='')=>'<div class="socials '+cls+'" aria-label="'+T('Profils en ligne|Online profiles|Онлайн-профілі')+'"><a class="action social-pill" href="https://www.instagram.com/nadiabodnarfrance/" target="_blank" rel="noopener noreferrer" aria-label="Instagram Nadia Bodnar"><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 3h9A4.5 4.5 0 0 1 21 7.5v9a4.5 4.5 0 0 1-4.5 4.5h-9A4.5 4.5 0 0 1 3 16.5v-9A4.5 4.5 0 0 1 7.5 3Z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9 12a3 3 0 1 0 6 0a3 3 0 0 0-6 0Z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="16.9" cy="7.1" r="1.1" fill="currentColor"/></svg> Instagram ↗</a><a class="action social-pill" href="https://www.artsper.com/fr/artistes-contemporains/france/128556/nadia-bodnar" target="_blank" rel="noopener noreferrer">Artsper ↗</a><a class="action social-pill" href="https://www.artmajeur.com/nadia-bodnar" target="_blank" rel="noopener noreferrer">Artmajeur ↗</a></div>'
+const socials=(cls='')=>'<div class="socials '+cls+'" aria-label="'+T('Profils en ligne|Online profiles|Онлайн-профілі')+'"><a class="action social-pill" href="https://www.instagram.com/nadiabodnarfrance/" target="_blank" rel="noopener noreferrer" aria-label="Instagram '+artistName()+'"><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 3h9A4.5 4.5 0 0 1 21 7.5v9a4.5 4.5 0 0 1-4.5 4.5h-9A4.5 4.5 0 0 1 3 16.5v-9A4.5 4.5 0 0 1 7.5 3Z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9 12a3 3 0 1 0 6 0a3 3 0 0 0-6 0Z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="16.9" cy="7.1" r="1.1" fill="currentColor"/></svg> Instagram ↗</a><a class="action social-pill" href="https://www.artsper.com/fr/artistes-contemporains/france/128556/nadia-bodnar" target="_blank" rel="noopener noreferrer">Artsper ↗</a><a class="action social-pill" href="https://www.artmajeur.com/nadia-bodnar" target="_blank" rel="noopener noreferrer">Artmajeur ↗</a></div>'
 
 const cardMeta=w=>{const bits=[w.dimensions,w.sold?'<span class="badge-sold">'+T('Vendu|Sold|Продано')+'</span>':w.price].filter(Boolean);return bits.length?'<div class="card-meta">'+bits.join(' · ')+'</div>':''}
 
@@ -72,6 +73,7 @@ ensureUmami()
 function chrome(){
 
  document.documentElement.lang=['fr','en','uk'][lang]
+ $('.brand')?.setAttribute('aria-label',artistName())
 
  ensureCyrillic()
 
@@ -272,7 +274,7 @@ const landing=()=>`<div class="cover">
 
 <div class="heroart"><img fetchpriority="high" decoding="async" src="${works[14].src}" alt="${artworkTitle(works[14])}"><canvas></canvas></div>
 
-<div class="intro"><small>${T('Artiste aquarelliste|Watercolour artist|Художниця-акварелістка')}</small><h1>Nadia<br><em>Bodnar</em></h1>
+<div class="intro"><small>${T('Artiste aquarelliste|Watercolour artist|Художниця-акварелістка')}</small><h1>${T('Nadia|Nadia|Надія')}<br><em>${T('Bodnar|Bodnar|Боднар')}</em></h1>
 
 <a class="primary action" href="#chapters">${T('Explorer les collections|Explore collections|До колекцій')} <b>↓</b></a><a href="#colors" class="newway">${T('Par couleur|By colour|За кольором')} ↗</a>${socials('socials--hero')}</div>
 
@@ -288,11 +290,11 @@ ${launchpad()}<section class="banner"><img loading="lazy" decoding="async" src="
 
 ${arChapter()}<section class="lab"><small>04 &nbsp; / &nbsp; ${T('Effleurez le papier|Touch the paper|Торкніться паперу')}</small><h2>${T('À fleur d’eau|On the water|На поверхні води')}</h2><div class="paper" style="background-image:url('${works[17].src}')"><canvas></canvas></div><div class="row"><button class="action" id="reveal">${T('Tout révéler|Reveal all|Відкрити')}</button><button class="action" id="reset" aria-label="${T('Recommencer|Restart|Знову')}">↺</button>${action('art/17',T(labels[0]))}</div></section>
 
-<section class="bio"><img loading="lazy" decoding="async" src="nadia-bodnar-peintre-aquarelle-atelier.jpg" alt="Nadia Bodnar"><div><small>05 &nbsp; / &nbsp; ${T(artist)}</small><h2>${T('De Kossiv à Rivesaltes|From Kossiv to Rivesaltes|Від Косова до Рівзальта')}</h2>${action('about',artist)}</div></section>
+<section class="bio"><img loading="lazy" decoding="async" src="nadia-bodnar-peintre-aquarelle-atelier.jpg" alt="${artistName()}"><div><small>05 &nbsp; / &nbsp; ${T(artist)}</small><h2>${T('De Kossiv à Rivesaltes|From Kossiv to Rivesaltes|Від Косова до Рівзальта')}</h2>${action('about',artist)}</div></section>
 
 <section><small>06 &nbsp; / &nbsp; ${T(expo)}</small><h2>${T('Les rencontres|Encounters|Зустрічі')}</h2><div class="rail events">${['nadia-bodnar-exposition-beziers-2025-galerie.jpg','optimized/nadia-bodnar-vue-sur-cours-narbonne-2026-4b659fa15e-640.webp','nadia-bodnar-printemps-des-arts-baho-2026.jpg'].map((f,i)=>'<a href="#expos"><img loading="lazy" decoding="async" src="assets/img/'+f+'" alt=""><h3>'+['Béziers · 2025','Narbonne · 2026','Baho · 2026'][i]+'</h3></a>').join('')}</div></section>
 
-<footer><h2>${T('Une œuvre vous intéresse ?|Interested in a painting?|Вас зацікавила робота?')}</h2>${action('contact',contact)}${socials('socials--footer')}<div class="sig">Nadia Bodnar</div></footer>`
+<footer><h2>${T('Une œuvre vous intéresse ?|Interested in a painting?|Вас зацікавила робота?')}</h2>${action('contact',contact)}${socials('socials--footer')}<div class="sig">${artistName()}</div></footer>`
 
 function rail(){return '<div class="rail series">'+covers.slice(0,5).map((id,i)=>'<a href="#collection/'+i+'">'+pic(id)+'<h3>'+T(labels[i])+' ↗</h3></a>').join('')+'</div>'}
 
@@ -359,12 +361,12 @@ function mountHome(){
  if(!motion)return
 
  const first=$('.cover')
- first.insertAdjacentHTML('beforeend','<div class="initials">Nadia Bodnar</div>')
+ first.insertAdjacentHTML('beforeend','<div class="initials">'+artistName()+'</div>')
  gsap.from('.initials',{clipPath:'inset(0 100% 0 0)',delay:.35,duration:1.55})
  gsap.fromTo('.heroart img',{scale:1.15},{scale:1.035,duration:2.6,ease:'power2.out'})
  const h=$('.intro h1')
 
- h.innerHTML=h.innerHTML.replace(/Nadia|Bodnar/g,w=>[...w].map(c=>'<span>'+c+'</span>').join(''))
+ h.innerHTML=h.innerHTML.replace(/Nadia|Bodnar|Надія|Боднар/g,w=>[...w].map(c=>'<span>'+c+'</span>').join(''))
 
  gsap.from('.intro h1 span',{opacity:0,yPercent:36,duration:.9,stagger:.05,ease:'power3.out'})
 
@@ -436,7 +438,7 @@ function pageFor(path,id){
  if(path==='wall')return styling(id)
  const more=extraPage(path,id);if(more)return more
 
- const title=s=>'<div class="page"><small>Nadia Bodnar</small><h1>'+T(s)+'</h1>'
+ const title=s=>'<div class="page"><small>'+artistName()+'</small><h1>'+T(s)+'</h1>'
 
  if(path==='home')return landing()
 
@@ -505,7 +507,7 @@ function render(){
 
  chrome();main.innerHTML=pageFor(path,id);mountExtra(path);if(path==='wall'){track3('wall',{work:id});wallStudio(id)};scrollTo(0,0);sync()
 
- document.title=(path==='art'?artworkTitle(works[id])+' · ':'')+'Nadia Bodnar · '+T('Aquarelles|Watercolours|Акварелі')
+ document.title=(path==='art'?artworkTitle(works[id])+' · ':'')+artistName()+' · '+T('Aquarelles|Watercolours|Акварелі')
 
  if(trackedInitial&&typeof window.umami?.track==='function')window.umami.track(p=>({...p,url:'/'+(route==='home'?'':route),title:document.title}))
  trackedInitial=true
@@ -518,7 +520,7 @@ function render(){
 
  $('#zoom').onclick=$('#large').onclick=()=>viewer(id)
 
- $('#share').onclick=()=>send(artworkTitle(works[id])+' — Nadia Bodnar · https://nadia-bodnar.fr/'+(location.hostname.endsWith('nadia-bodnar.fr')?['','en-','uk-'][lang]+works[id].url:'#art/'+id))
+ $('#share').onclick=()=>send(artworkTitle(works[id])+' — '+artistName()+' · https://nadia-bodnar.fr/'+(location.hostname.endsWith('nadia-bodnar.fr')?['','en-','uk-'][lang]+works[id].url:'#art/'+id))
 
  all('.palette button').forEach(b=>b.onclick=()=>toast(b.title))
 
@@ -566,7 +568,7 @@ function render(){
 
 
 
-window.setSiteLang=n=>{if(![0,1,2].includes(n))return;lang=n;keep('lang',lang);chrome();document.title='Nadia Bodnar · '+T('Aquarelles|Watercolours|Акварелі')}
+window.setSiteLang=n=>{if(![0,1,2].includes(n))return;lang=n;keep('lang',lang);chrome();document.title=artistName()+' · '+T('Aquarelles|Watercolours|Акварелі')}
 
 function transition(){
 

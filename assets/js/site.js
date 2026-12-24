@@ -2,6 +2,7 @@ const PAGE_KEYS = {
   "": "index",
   "index.html": "index",
   "about.html": "about",
+  "contenu-about.html": "about",
   "floral.html": "floral",
   "portraits.html": "portraits",
   "illustrations.html": "illustrations",
@@ -124,12 +125,12 @@ const LATEST_COPY = {
     footerLinks: ["Home", "Illustrations", "Contact"],
   },
   uk: {
-    title: "Останні надходження | Nadia BODNAR",
-    description: "Нові акварелі Nadia BODNAR у галереї: розміри та ціни.",
+    title: "Останні надходження | Надія БОДНАР",
+    description: "Нові акварелі Надії Боднар у галереї: розміри та ціни.",
     eyebrow: "Нові роботи",
     heading: "Останні надходження",
-    intro: "Нові роботи Nadia BODNAR, починаючи з останніх надходжень до галереї.",
-    tileBody: "Нові акварелі Nadia BODNAR.",
+    intro: "Нові роботи Надії Боднар, починаючи з останніх надходжень до галереї.",
+    tileBody: "Нові акварелі Надії Боднар.",
     footerLinks: ["Головна", "Ілюстрації", "Контакти"],
   },
 };
@@ -161,7 +162,7 @@ const HOME_SERIES = [
     alt: {
       fr: "Aquarelle florale de Nadia BODNAR",
       en: "Floral watercolour by Nadia BODNAR",
-      uk: "Квіткова акварель Nadia BODNAR",
+      uk: "Квіткова акварель Надії Боднар",
     },
   },
   {
@@ -190,7 +191,7 @@ const HOME_SERIES = [
     alt: {
       fr: "Portrait &agrave; l'aquarelle de Nadia BODNAR",
       en: "Watercolour portrait by Nadia BODNAR",
-      uk: "Акварельний портрет Nadia BODNAR",
+      uk: "Акварельний портрет Надії Боднар",
     },
   },
   {
@@ -219,7 +220,7 @@ const HOME_SERIES = [
     alt: {
       fr: "Illustration po&eacute;tique de Nadia BODNAR",
       en: "Poetic illustration by Nadia BODNAR",
-      uk: "Поетична ілюстрація Nadia BODNAR",
+      uk: "Поетична ілюстрація Надії Боднар",
     },
   },
   {
@@ -248,7 +249,7 @@ const HOME_SERIES = [
     alt: {
       fr: "Paysage &agrave; l'aquarelle de Nadia BODNAR",
       en: "Watercolour landscape by Nadia BODNAR",
-      uk: "Акварельний пейзаж Nadia BODNAR",
+      uk: "Акварельний пейзаж Надії Боднар",
     },
   },
   {
@@ -277,7 +278,7 @@ const HOME_SERIES = [
     alt: {
       fr: "Sc&egrave;ne urbaine de Nadia BODNAR",
       en: "Urban scene by Nadia BODNAR",
-      uk: "Міська сцена Nadia BODNAR",
+      uk: "Міська сцена Надії Боднар",
     },
   },
   {
@@ -306,7 +307,7 @@ const HOME_SERIES = [
     alt: {
       fr: "Photographie d'accrochage d'une exposition de Nadia BODNAR",
       en: "Installation photograph of an exhibition by Nadia BODNAR",
-      uk: "Фотографія з розвіски на виставці Nadia BODNAR",
+      uk: "Фотографія з розвіски на виставці Надії Боднар",
     },
   },
 ];
@@ -830,12 +831,12 @@ function applyIndexCopy(lang) {
       footerLinks: ["About", "Exhibitions", "Contact"],
     },
     uk: {
-      title: "Nadia BODNAR | Акварелі та художні світи",
+      title: "Надія БОДНАР | Акварелі та художні світи",
       description:
-        "Nadia BODNAR, художниця-акварелістка з Rivesaltes. Квіти, портрети, ілюстрації, пейзажі та міські сцени.",
+        "Надія Боднар, художниця-акварелістка з Rivesaltes. Квіти, портрети, ілюстрації, пейзажі та міські сцени.",
       heroEyebrow: "Художниця-акварелістка, що живе у Rivesaltes",
       heroLead:
-        "Nadia BODNAR працює з аквареллю понад тридцять років. Квіти, постаті, пейзажі та міські сцени поєднує однакова точність погляду, підтримана світлом і диханням паперу.",
+        "Надія Боднар працює з аквареллю понад тридцять років. Квіти, постаті, пейзажі та міські сцени поєднує однакова точність погляду, підтримана світлом і диханням паперу.",
       heroButtons: ["Написати", "Дізнатися про шлях"],
       socialAria: "Instagram Nadia BODNAR",
       statsValues: ["Rivesaltes", "30+", "Виставки"],
@@ -860,7 +861,7 @@ function applyIndexCopy(lang) {
       signatureEyebrow: "Художній почерк",
       signatureTitle: "Українське коріння, чутливість, укорінена у Франції",
       signatureBodies: [
-        "Уродженка України, Nadia BODNAR закінчила Інститут прикладного та декоративного мистецтва в Косові як майстриня-художниця. Після кераміки, графічної роботи й стилістики саме в акварелі вона знайшла найвільніший простір для висловлювання.",
+        "Уродженка України, Надія Боднар закінчила Інститут прикладного та декоративного мистецтва в Косові як майстриня-художниця. Після кераміки, графічної роботи й стилістики саме в акварелі вона знайшла найвільніший простір для висловлювання.",
         "Її роботи поєднують традиції, флору, локальні атмосфери й дуже особисті інтерпретації. У них відчуваються любов до деталі, стриманість і точні контрасти.",
       ],
       signatureButton: "Читати біографію",

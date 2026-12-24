@@ -76,11 +76,11 @@
             <span data-current-year=""></span>
 </p>
 </div>
-</footer></div><script src="assets/js/image-variants.js?v=20261105-illustrations"></script><script src="assets/js/image-client.js?v=20261026l"></script><script charset="utf-8" src="assets/js/site.js?v=20261026-gallery-frames"></script><script src="studio/gsap.min.js"></script><script src="studio/ScrollTrigger.min.js"></script><script src="studio/lenis.min.js"></script><script src="studio/art.js?v=20261224-cursor1"></script><script>
+</footer></div><script src="assets/js/image-variants.js?v=20261105-illustrations"></script><script src="assets/js/image-client.js?v=20261026l"></script><script charset="utf-8" src="assets/js/site.js?v=20261224-cyrillic1"></script><script src="studio/gsap.min.js"></script><script src="studio/ScrollTrigger.min.js"></script><script src="studio/lenis.min.js"></script><script src="studio/art.js?v=20261224-cursor1"></script><script>
 (function(){
 const root=document.documentElement,params=new URLSearchParams(location.search),langs=['fr','en','uk'];
 const embedded=self!==parent,n=Number(params.get('embedded')||0),night=params.has('night');
-const apply=()=>{const l=langs.includes(root.lang)?root.lang:'fr';document.querySelectorAll('[data-expo-fr]').forEach(x=>x.textContent=x.getAttribute('data-expo-'+l)||x.getAttribute('data-expo-fr'));document.querySelectorAll('[data-expo-alt-fr]').forEach(x=>x.alt=x.getAttribute('data-expo-alt-'+l)||x.getAttribute('data-expo-alt-fr'))};
+const apply=()=>{const l=langs.includes(root.lang)?root.lang:'fr';document.querySelectorAll('[data-expo-fr]').forEach(x=>x.textContent=x.getAttribute('data-expo-'+l)||x.getAttribute('data-expo-fr'));document.querySelectorAll('[data-expo-alt-fr]').forEach(x=>x.alt=x.getAttribute('data-expo-alt-'+l)||x.getAttribute('data-expo-alt-fr'));const h=document.querySelector('.expo-editorial h1');if(h)document.title=h.textContent+' | '+(l==='uk'?'Надія Боднар':'Nadia Bodnar')};
 root.classList.toggle('expo-night',night);
 if(embedded){document.querySelector('.site-header')?.remove();document.querySelector('.site-footer')?.remove();setLanguage(langs[n]||'fr',false);}
 else if(langs.includes(params.get('lang'))) setLanguage(params.get('lang'),false);
