@@ -1,5 +1,10 @@
 const extraRoutes=[['colors','Par couleurs|By colour|За кольором',10],['match','Trouver mon œuvre|Find my painting|Добірка',81],['paint','Atelier libre|Studio|Майстерня',14],['map','Carnet de voyage|Travel journal|Подорожі',79]]
-function launchpad(){const arUrl='voir-chez-soi.html?lang='+['fr','en','uk'][lang];const arTile='<a class="ar-feature" href="'+arUrl+'"><div class="ar-feature-visual" aria-hidden="true"><div class="ar-room"><div class="ar-frame">'+pic(17)+'</div><div class="ar-console"></div><div class="ar-scan ar-scan-tl"></div><div class="ar-scan ar-scan-br"></div></div></div><div class="ar-feature-copy"><small>'+T('Réalité augmentée|Augmented reality|Доповнена реальність')+'</small><h3>'+T('Une aquarelle en&nbsp;3D, chez vous.|A watercolour in&nbsp;3D, in your home.|Акварель у&nbsp;3D у вашому домі.')+'</h3><p>'+T('Imaginez une œuvre sur votre mur, à l’échelle réelle, avec la caméra de votre téléphone ou une photo.|See a painting at real scale on your wall, using your phone camera or a photo.|Уявіть картину на своїй стіні в реальному масштабі за допомогою камери телефона або фото.')+'</p><span class="action ar-feature-cta">'+T('Essayer sur mon mur|Try on my wall|Приміряти на моїй стіні')+' <b>↗</b></span></div></a>';return '<section class="launch"><small>Nadia Bodnar · '+T('Expériences|Experiences|Досвід')+'</small><div>'+arTile+extraRoutes.map(([r,s,i])=>'<a href="#'+r+'">'+pic(i)+'<h3>'+T(s)+' ↗</h3></a>').join('')+'</div></section>'}
+function launchpad(){return '<section class="launch"><small>Nadia Bodnar · '+T('Expériences|Experiences|Досвід')+'</small><div>'+extraRoutes.map(([r,s,i])=>'<a href="#'+r+'"><span class="launch-visual">'+pic(i)+'</span><h3>'+T(s)+' <span class="tile-arrow" aria-hidden="true">↗</span></h3></a>').join('')+'</div></section>'}
+function arChapter(){
+ const href='voir-chez-soi.html?lang='+['fr','en','uk'][lang]
+ const room='<figure class="ar-feature-visual" aria-hidden="true"><img class="ar-interior" src="studio/interiors.png" loading="lazy" decoding="async" width="1536" height="1024" alt=""><div class="ar-frame">'+pic(17)+'</div><span class="ar-target"></span></figure>'
+ return '<section class="ar-editorial" aria-labelledby="ar-feature-title"><a class="ar-feature" href="'+href+'"><div class="ar-feature-copy"><small>03 &nbsp; / &nbsp; '+T('Réalité augmentée|Augmented reality|Доповнена реальність')+'</small><h2 id="ar-feature-title">'+T('Une aquarelle <em>en&nbsp;3D, chez vous</em>|A watercolour <em>in&nbsp;3D, in your home</em>|Акварель <em>у&nbsp;3D у вашій оселі</em>')+'</h2><p>'+T('Imaginez une œuvre sur votre mur, à l’échelle réelle. Avec la caméra de votre téléphone ou une photo, trouvez la place qui lui ressemble.|See a painting at real scale on your wall. Find the perfect spot using your phone camera or a photo.|Уявіть картину на своїй стіні в натуральному розмірі. Знайдіть для неї ідеальне місце за допомогою камери телефона або фото.')+'</p><span class="action ar-feature-cta">'+T('Essayer sur mon mur|Try on my wall|Приміряти на моїй стіні')+' <b aria-hidden="true">↗</b></span></div>'+room+'</a></section>'
+}
 const btn=(id,label)=>'<button type="button" class="action" id="'+id+'">'+T(label)+'</button>'
 const select=(id,list)=>'<select aria-label="'+T(list[0])+'" id="'+id+'">'+list.map((s,i)=>'<option value="'+i+'">'+T(s)+'</option>').join('')+'</select>'
 const collectionSelect=()=>select('family',[cat,...labels.slice(0,5)])
@@ -363,14 +368,22 @@ function atlasMap(){
   all('.atlas-views .atlas-pill').forEach(el=>el.onclick=()=>setView(el.dataset.view,true))
   let current=0
   function fmtCoord(v,pos,neg){return Math.abs(v).toFixed(2)+'° '+(v>=0?pos:neg)}
-  function selectPlace(i,fly){
+  function selectPlace(i,fly,fromArrow=false){
+   const navFocus=fromArrow&&['prevStop','nextStop'].includes(document.activeElement?.id)?document.activeElement.id:null
    current=(i+places.length)%places.length
    const p=places[current]
    all('.atlas-step').forEach((el,idx)=>{
     const on=idx===current
     el.classList.toggle('here',on)
     el.setAttribute('aria-selected',String(on))
-    if(on)el.scrollIntoView({inline:'nearest',block:'nearest',behavior:motion?'smooth':'instant'})
+    if(on){
+     if(fromArrow){
+      // Keep mobile visitors at the active card. Reveal the tab horizontally only.
+      const rail=el.parentElement,b=el.getBoundingClientRect(),rb=rail.getBoundingClientRect()
+      const dx=b.left<rb.left?b.left-rb.left:b.right>rb.right?b.right-rb.right:0
+      if(dx&&rail.scrollWidth>rail.clientWidth)rail.scrollBy({left:dx,behavior:motion?'smooth':'instant'})
+     }else el.scrollIntoView({inline:'nearest',block:'nearest',behavior:motion?'smooth':'instant'})
+    }
    })
    markers.forEach((m,idx)=>{
     const el=m.getElement()
@@ -394,11 +407,12 @@ function atlasMap(){
    +'<p class="stop-note">'+T(p.note)+'</p>'
    +thumbs
    +'<div class="stop-nav">'
-   +'<div class="stop-arrows"><button type="button" class="round" id="prevStop" aria-label="'+T('Étape précédente|Previous stop|Попередній етап')+'">←</button><button type="button" class="round" id="nextStop" aria-label="'+T('Étape suivante|Next stop|Наступний етап')+'">→</button></div>'
+   +'<div class="stop-arrows"><button type="button" class="round" id="prevStop" aria-label="'+T('Étape précédente|Previous stop|Попередній етап')+'"><svg aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4M11 5l-7 7 7 7"/></svg></button><button type="button" class="round" id="nextStop" aria-label="'+T('Étape suivante|Next stop|Наступний етап')+'"><svg aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12H20M13 5l7 7-7 7"/></svg></button></div>'
    +action(p.path,ctaLabel)
    +'</div></div>'
-   $('#prevStop').onclick=()=>selectPlace(current-1,true)
-   $('#nextStop').onclick=()=>selectPlace(current+1,true)
+   $('#prevStop').onclick=()=>selectPlace(current-1,true,true)
+   $('#nextStop').onclick=()=>selectPlace(current+1,true,true)
+   if(navFocus)document.getElementById(navFocus)?.focus({preventScroll:true})
    if(motion)gsap.from('#stop .stop-card',{opacity:0,y:10,duration:0.35})
   }
   all('.atlas-step').forEach((el,i)=>el.onclick=()=>selectPlace(i,true))

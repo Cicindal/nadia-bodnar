@@ -111,7 +111,16 @@ footer h2{margin-bottom:36px}
 .open{overflow:hidden}
 #veil{position:fixed;inset:0;z-index:30;pointer-events:none;background:var(--a);clip-path:circle(0% at 95% 90%)}
 #tip{position:fixed;left:50%;bottom:100px;transform:translateX(-50%);background:var(--i);color:var(--p);padding:12px 24px;z-index:40;pointer-events:none;border-radius:40px;opacity:0}
-#ring{position:fixed;pointer-events:none;border:1px solid #fff;mix-blend-mode:difference;z-index:33;left:-15px;top:-15px;width:30px;height:30px;border-radius:50%;opacity:0}
+/* Never hide the native cursor unless the precisely centred replacement is itself visible. */
+#ring{position:fixed;pointer-events:none;z-index:33;left:0;top:0;width:30px;height:30px;translate:-50% -50%;border:1.5px solid #fff;border-radius:50%;box-shadow:0 0 0 1px #182b38,0 1px 5px #182b3850;display:none}
+#ring::after{content:'';position:absolute;left:50%;top:50%;width:6px;height:6px;translate:-50% -50%;border-radius:50%;background:#182b38;border:1px solid #fff}
+@supports selector(body:has(*)){
+ @media(min-width:901px) and (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) and (forced-colors:none){
+  body:not(.touch-portrait,.touring):not(:has(dialog[open])):has(.ring-target:hover) #ring.is-active{display:block}
+  body:not(.touch-portrait,.touring):not(:has(dialog[open])):has(#ring.is-active) .ring-target:hover,
+  body:not(.touch-portrait,.touring):not(:has(dialog[open])):has(#ring.is-active) .ring-target:hover *{cursor:none!important}
+ }
+}
 dialog{background:#10171b;color:white;inset:0;border:none;padding:0;width:100%;height:100dvh;max-height:none;max-width:none;overflow:hidden}
 body:has(dialog[open]){overflow:hidden}
 dialog .row,.tour .bar{position:absolute;bottom:22px;left:0;right:0;justify-content:center;z-index:4}
@@ -226,3 +235,21 @@ body:has(.frame){overflow:hidden}
  body.touch-portrait .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(32 * var(--su)) calc(14 * var(--su))}body.touch-portrait .grid .card:nth-child(3n+2){margin:0}body.touch-portrait .grid .card:nth-child(even){margin-top:calc(25 * var(--su))}body.touch-portrait .card .save{top:calc(6 * var(--su));right:calc(6 * var(--su));width:calc(35 * var(--su));height:calc(35 * var(--su))}body.touch-portrait .rail a{flex-basis:78%}body.touch-portrait .rail{gap:calc(15 * var(--su));scroll-snap-type:x mandatory!important}body.touch-portrait .rail img{height:min(45vh,85vw)}body.touch-portrait .banner,body.touch-portrait .bio,body.touch-portrait .detail,body.touch-portrait .menuPanel{grid-template-columns:1fr}body.touch-portrait .menuPanel{padding-top:calc(78 * var(--su));align-content:start}body.touch-portrait .menuPanel img{display:none}body.touch-portrait .menuPanel a{font-size:calc(28 * var(--su));line-height:1.23}body.touch-portrait .deep h2{font-size:16vw}body.touch-portrait .page{padding:calc(90 * var(--su)) var(--e) calc(106 * var(--su))}body.touch-portrait section{padding:calc(58 * var(--su)) var(--e)}body.touch-portrait .detail img{max-height:70svh}
  body.touch-portrait #dock{position:fixed;bottom:calc(16 * var(--su));left:50%;translate:-50% 0;background:var(--i);color:var(--p);padding:calc(14 * var(--su)) calc(20 * var(--su));border-radius:calc(40 * var(--su));z-index:10;white-space:nowrap;font-size:calc(12 * var(--su));gap:calc(16 * var(--su));box-shadow:0 4px 20px #0002}body.touch-portrait.scrolled:not(.touring,.open,.down) #dock{display:flex}body.touch-portrait footer{padding-bottom:calc(120 * var(--su))}
 }
+
+/* Home controls: consistent ink-filled affordances, with a contrasting inverse
+   on the gallery's permanent blue ground. Only change the homepage. */
+.home-view main .action{transition:background .3s,color .25s,border-color .3s,scale .35s}
+.home-view main .action b{transition:transform .3s ease}
+.home-view main .action:not(.primary):focus-visible,.home-view main .ar-feature:focus-visible .ar-feature-cta{background:var(--i);color:var(--p);border-color:var(--i)}
+.home-view main .primary:focus-visible{background:var(--a);border-color:var(--a);color:var(--p)}
+.home-view main .banner .action:focus-visible{background:#fff8e9;color:#1b303a;border-color:#fff8e9;outline-color:#e8c599}
+.home-view main .action:focus-visible b,.home-view main .ar-feature:focus-visible .action b{transform:translate(2px,-2px)}
+@media(hover:hover) and (pointer:fine){
+ .home-view main .action:not(.primary):hover,.home-view main .ar-feature:hover .ar-feature-cta{background:var(--i);color:var(--p);border-color:var(--i)}
+ .home-view main .primary:hover{background:var(--a);border-color:var(--a);color:var(--p)}
+ .home-view main .banner .action:hover{background:#fff8e9;color:#1b303a;border-color:#fff8e9}
+ .home-view main .action:hover b,.home-view main .ar-feature:hover .action b{transform:translate(2px,-2px)}
+ .home-view main .steps .round:hover{border-color:var(--i)}
+}
+.home-view main .steps .round:focus-visible{background:var(--i);color:var(--p);border-color:var(--i)}
+.home-view header nav a:focus-visible,.home-view header nav a:hover{text-decoration:underline;text-underline-offset:7px;color:var(--a)}

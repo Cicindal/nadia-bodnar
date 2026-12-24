@@ -232,17 +232,41 @@ addEventListener('scroll',()=>{
 
 },{passive:true})
 
-if(matchMedia('(pointer:fine)').matches){
- const ring=$('#ring')
- document.addEventListener('pointermove',e=>{
+// The ornamental ring is a precise, optional pointer for clickable controls only.
+// Native cursors remain on text, input, zoom/drag and canvas; inactive JS cannot hide them.
+const ring=$('#ring'),ringMedia=matchMedia('(min-width:901px) and (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) and (forced-colors:none)')
+let ringTarget=null
+function clearPointerHalo(){
+ ringTarget?.classList.remove('ring-target')
+ ringTarget=null
+ ring?.classList.remove('is-active')
+}
+if(ring&&CSS.supports('selector(:has(*))')){
+ ring.setAttribute('aria-hidden','true')
+ const follow=e=>{
+  const el=e.target
+  if(e.pointerType!=='mouse'||!ringMedia.matches||body.matches('.touch-portrait,.touring')||document.hidden||!(el instanceof Element)||$('dialog[open]'))return clearPointerHalo()
+  if(el.closest('canvas,iframe,input,textarea,select,dialog,[contenteditable=true],[draggable=true],.leaflet-container,.paper,.tour,.frame'))return clearPointerHalo()
+  const target=el.closest('a[href],button:not(:disabled)')
+  if(!target||target.closest('[inert],[aria-disabled=true]'))return clearPointerHalo()
+  if(target!==ringTarget){
+   clearPointerHalo()
+   if(getComputedStyle(el).cursor!=='pointer')return
+   ringTarget=target
+   target.classList.add('ring-target')
+  }
   ring.style.left=e.clientX+'px'
   ring.style.top=e.clientY+'px'
-  ring.classList.toggle('over',!!e.target.closest('button,a'))
-  ring.style.opacity=e.pointerType==='mouse'&&!e.target.closest('canvas,iframe,input,select,dialog')?'1':'0'
- },{passive:true})
- const hide=()=>ring.style.opacity='0'
- document.documentElement.addEventListener('pointerleave',hide)
- window.addEventListener('blur',hide)
+  ring.classList.add('is-active')
+ }
+ document.addEventListener('pointermove',follow,{passive:true})
+ document.addEventListener('pointerover',follow,{passive:true})
+ document.addEventListener('pointerout',e=>{if(ringTarget&&!ringTarget.contains(e.relatedTarget))clearPointerHalo()},{passive:true})
+ document.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')clearPointerHalo()},{passive:true})
+ document.documentElement.addEventListener('pointerleave',clearPointerHalo)
+ for(const event of ['pointercancel','dragstart','keydown','visibilitychange'])document.addEventListener(event,clearPointerHalo,{passive:true})
+ for(const event of ['blur','scroll','resize','pagehide'])window.addEventListener(event,clearPointerHalo,{passive:true})
+ ringMedia.addEventListener('change',clearPointerHalo)
 }
 const landing=()=>`<div class="cover">
 
@@ -262,11 +286,11 @@ const landing=()=>`<div class="cover">
 
 ${launchpad()}<section class="banner"><img loading="lazy" decoding="async" src="${works[79].src}" alt=""><div><small>02 &nbsp; / &nbsp; ${T(visit)}</small><h2>${T('Dans la galerie|Inside the gallery|У галереї')}</h2>${action('tour/0',visit)}</div></section>
 
-<section class="lab"><small>03 &nbsp; / &nbsp; ${T('Effleurez le papier|Touch the paper|Торкніться паперу')}</small><h2>${T('À fleur d’eau|On the water|На поверхні води')}</h2><div class="paper" style="background-image:url('${works[17].src}')"><canvas></canvas></div><div class="row"><button class="action" id="reveal">${T('Tout révéler|Reveal all|Відкрити')}</button><button class="action" id="reset" aria-label="${T('Recommencer|Restart|Знову')}">↺</button>${action('art/17',T(labels[0]))}</div></section>
+${arChapter()}<section class="lab"><small>04 &nbsp; / &nbsp; ${T('Effleurez le papier|Touch the paper|Торкніться паперу')}</small><h2>${T('À fleur d’eau|On the water|На поверхні води')}</h2><div class="paper" style="background-image:url('${works[17].src}')"><canvas></canvas></div><div class="row"><button class="action" id="reveal">${T('Tout révéler|Reveal all|Відкрити')}</button><button class="action" id="reset" aria-label="${T('Recommencer|Restart|Знову')}">↺</button>${action('art/17',T(labels[0]))}</div></section>
 
-<section class="bio"><img loading="lazy" decoding="async" src="nadia-bodnar-peintre-aquarelle-atelier.jpg" alt="Nadia Bodnar"><div><small>04 &nbsp; / &nbsp; ${T(artist)}</small><h2>${T('De Kossiv à Rivesaltes|From Kossiv to Rivesaltes|Від Косова до Рівзальта')}</h2>${action('about',artist)}</div></section>
+<section class="bio"><img loading="lazy" decoding="async" src="nadia-bodnar-peintre-aquarelle-atelier.jpg" alt="Nadia Bodnar"><div><small>05 &nbsp; / &nbsp; ${T(artist)}</small><h2>${T('De Kossiv à Rivesaltes|From Kossiv to Rivesaltes|Від Косова до Рівзальта')}</h2>${action('about',artist)}</div></section>
 
-<section><small>05 &nbsp; / &nbsp; ${T(expo)}</small><h2>${T('Les rencontres|Encounters|Зустрічі')}</h2><div class="rail events">${['nadia-bodnar-exposition-beziers-2025-galerie.jpg','nadia-bodnar-exposition-mediatheque-rivesaltes-2022.jpg','nadia-bodnar-printemps-des-arts-baho-2026.jpg'].map((f,i)=>'<a href="#expos"><img loading="lazy" decoding="async" src="assets/img/'+f+'" alt=""><h3>'+['Béziers · 2025','Rivesaltes · 2022','Baho · 2026'][i]+'</h3></a>').join('')}</div></section>
+<section><small>06 &nbsp; / &nbsp; ${T(expo)}</small><h2>${T('Les rencontres|Encounters|Зустрічі')}</h2><div class="rail events">${['nadia-bodnar-exposition-beziers-2025-galerie.jpg','optimized/nadia-bodnar-vue-sur-cours-narbonne-2026-4b659fa15e-640.webp','nadia-bodnar-printemps-des-arts-baho-2026.jpg'].map((f,i)=>'<a href="#expos"><img loading="lazy" decoding="async" src="assets/img/'+f+'" alt=""><h3>'+['Béziers · 2025','Narbonne · 2026','Baho · 2026'][i]+'</h3></a>').join('')}</div></section>
 
 <footer><h2>${T('Une œuvre vous intéresse ?|Interested in a painting?|Вас зацікавила робота?')}</h2>${action('contact',contact)}${socials('socials--footer')}<div class="sig">Nadia Bodnar</div></footer>`
 
@@ -360,7 +384,7 @@ function mountHome(){
 
  }
 
- all('.bio img,.events img').forEach(el=>gsap.from(el,{y:65,scale:.94,scrollTrigger:{trigger:el,start:'top bottom',end:'center center',scrub:true}}))
+ all('.bio img,.events img,.launch-visual,.ar-feature-visual').forEach(el=>gsap.from(el,{y:65,scale:.94,scrollTrigger:{trigger:el,start:'top bottom',end:'center center',scrub:true}}))
 
 }
 
@@ -448,7 +472,7 @@ function track3(name,data){window.umami?.track?.(name,data)}
 let museumLoading
 function render(){
 
- 
+ clearPointerHalo()
 
  cleanup.forEach(f=>f());cleanup=[];ScrollTrigger.getAll().forEach(x=>x.kill())
 
@@ -475,6 +499,7 @@ function render(){
  if(['tour','room'].includes(path)&&prevRoute&&!prevRoute.startsWith('tour')&&!prevRoute.startsWith('room'))window.__nbPrevRoute=prevRoute
 
  body.classList.toggle('touring',['tour','room'].includes(path))
+ body.classList.toggle('home-view',path==='home')
 
  body.classList.remove('scrolled','down')
 

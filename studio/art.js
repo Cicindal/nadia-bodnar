@@ -111,12 +111,7 @@ const observer=new IntersectionObserver(entries=>entries.forEach(({target,isInte
  gsap.from(target,{y:32,opacity:0,duration:.85,ease:'power3.out',clearProps:'transform,opacity'})
 }),{rootMargin:'0px 0px 40px'})
 all('h2,.quote-block,.wall-item,.timeline-card,.event-card,.about-page .list>*,.route,.gallery-item').forEach(x=>observer.observe(x))
-if(fine&&innerWidth>800){
-const ring=document.createElement('div')
-ring.style.cssText='position:fixed;pointer-events:none;z-index:99;border:1px solid #fff;width:32px;height:32px;border-radius:50%;mix-blend-mode:difference;top:-16px;left:-16px;opacity:0'
-document.body.append(ring)
-document.onpointermove=e=>gsap.to(ring,{x:e.clientX,y:e.clientY,scale:e.target.closest('button,a')?1.6:1,opacity:1,overwrite:true,duration:.22})
-}
+// Native cursor in legacy/embedded pages: do not create a second decorative pointer.
 }
 
 
