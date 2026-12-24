@@ -16,11 +16,12 @@ const labels=['Floral|Flowers|Квіти','Portraits|Portraits|Портрети'
 
 const groups=[0,28,79,99,131,works.length],covers=[17,40,81,104,131,147],group=id=>groups.findLastIndex(i=>id>=i)
 
-const cat='Collections|Collections|Колекції',visit='Visite 3D|3D tour|3D тур',artist='L’artiste|The artist|Художниця',expo='Expositions|Exhibitions|Виставки',contact='Contact|Contact|Контакт',favorites='Favoris|Favourites|Обране',share='Partager|Share|Поділитися',home='Accueil|Home|Головна',room='Voir chez soi|In a room|В інтер’єрі'
+const cat='Collections|Collections|Колекції',visit='Galerie numérique|Digital gallery|Цифрова галерея',artist='L’artiste|The artist|Художниця',expo='Expositions|Exhibitions|Виставки',contact='Contact|Contact|Контакт',favorites='Favoris|Favourites|Обране',share='Partager|Share|Поділитися',home='Accueil|Home|Головна',room='Voir chez soi|In a room|В інтер’єрі'
 
 const routeToFile={home:'index.html',catalog:'floral.html','collection/0':'floral.html','collection/1':'portraits.html','collection/2':'paysages.html','collection/3':'vie-citadine.html','collection/4':'illustrations.html','collection/5':'derniers-ajouts.html',about:'about.html',expos:'expositions.html',contact:'contact.html'}
 
-const link=(href,label,cl='')=>routeToFile[href]?'<a class="'+cl+'" href="'+routeToFile[href]+'" data-route="'+href+'">'+T(label)+'</a>':'<a class="'+cl+'" href="#'+href+'">'+T(label)+'</a>'
+const galleryUrl=id=>'galerie-numerique.html?lang='+['fr','en','uk'][lang]+(id>0?'&work='+id+'&visit=1':'')
+const link=(href,label,cl='')=>href.startsWith('tour/')?'<a class="'+cl+'" href="'+galleryUrl(Number(href.slice(5)))+'">'+T(label)+'</a>':routeToFile[href]?'<a class="'+cl+'" href="'+routeToFile[href]+'" data-route="'+href+'">'+T(label)+'</a>':'<a class="'+cl+'" href="#'+href+'">'+T(label)+'</a>'
 
 const action=(href,label)=>link(href,T(label)+' <b>↗</b>','action')
 
@@ -467,6 +468,7 @@ function render(){
  if(['tour','room','art','wall','collection'].includes(path)&&
     (key!==String(id)||route!==path+'/'+id||!(path==='collection'?labels:works)[id]))path='404'
 
+ if(path==='tour'){location.replace(galleryUrl(id));return}
  if(['tour','room'].includes(path)&&prevRoute&&!prevRoute.startsWith('tour')&&!prevRoute.startsWith('room'))window.__nbPrevRoute=prevRoute
 
  body.classList.toggle('touring',['tour','room'].includes(path))

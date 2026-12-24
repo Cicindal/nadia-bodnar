@@ -1,0 +1,66 @@
+#roomMap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin:18px 0;padding:10px;border:1px solid #c9ab7370;position:relative}.map-room{display:grid;gap:6px;min-height:110px;text-decoration:none;padding:12px;border:1px solid #c7b17d72;border-radius:4px;background:#31443a;color:#f5edda;justify-items:center;text-align:center;align-content:center}.map-room[aria-current=true]{outline:3px solid #f3cb7c;outline-offset:-3px}.map-room.theme-portraits{background:#604941}.map-room.theme-landscapes{background:#3a6162}.map-room.theme-city{background:#35485d}.room-number{font:400 24px CG,Georgia;color:#dcc18c}.map-room strong{font:400 21px CG,Georgia}.map-room small{font-size:10px;color:#ddd4be}.room-nav{display:flex;gap:8px;align-items:center;background:#1a2826e0;pointer-events:auto;padding:8px;border:1px solid #c9ab7370;border-radius:4px;font-size:12px}.room-nav button{padding:7px 9px;font-size:11px}.room-nav button:disabled{opacity:.35;cursor:not-allowed}.room-nav span{white-space:nowrap}#mapSubtitle{font-size:12px}.controls{flex-wrap:wrap}@media(max-width:650px){#roomMap{grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:4px}.map-room{min-height:80px;padding:6px 3px;gap:4px}.map-room strong{font-size:15px}.room-number{font-size:19px}.map-room small{font-size:8px}.room-nav{width:100%;justify-content:center;order:-1;padding:5px}.room-nav button{font-size:10px;padding:5px 7px}.top{flex-wrap:wrap}.top button,.top select,.top a{font-size:10px;padding:6px}.help{max-width:145px}.controls{gap:7px}}
+#futureMap{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;margin:12px 0 0}.map-room.future-wing{opacity:.82;border:1px dashed #d8c493;background-image:repeating-linear-gradient(145deg,transparent 0,transparent 11px,#0b171322 12px,#0b171322 13px);min-height:100px;cursor:default}.future-status{color:#f3d695!important;font-weight:700;letter-spacing:.06em}.future-gateway{font-size:9px;color:#eed398;border-top:1px solid #d5bd877a;padding-top:4px}#futureMapTitle{font:400 27px CG,Georgia;margin:20px 0 4px;color:#e3c88e}#futureMapNote{font-size:12px;margin:0;color:#d4cbba}#futureView{color:#f1d491;border-color:#c9ae76}#futureView[hidden]{display:none}#futureDialog{max-width:460px}#futureDialog p{font-size:15px;line-height:1.55}@media(max-width:650px){#futureMap{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}.map-room.future-wing{min-height:75px}.future-gateway{font-size:7px}.future-status{font-size:8px}#futureMapTitle{font-size:24px}.help #futureView{font-size:10px}}
+@media(min-width:651px){#mapDialog{max-height:92dvh;padding:23px 28px}#roomMap{gap:6px;margin:12px 0;padding:7px}.map-room{min-height:96px;padding:9px;gap:4px}#futureMap{margin-top:8px}.map-room.future-wing{min-height:91px;padding:8px}#futureMapTitle{margin-top:12px}}
+/* Keep the map board inside the viewport. Only its content scrolls; the close button
+   stays visible. Compact grid at phone width, no forced horizontal scrolling. */
+#mapDialog{padding:0!important;overflow:hidden!important;width:min(94vw,850px);max-width:calc(100vw - 16px);max-height:calc(100dvh - 16px);box-sizing:border-box}
+#mapDialog .close{position:absolute;z-index:5;right:10px;top:10px;min-width:34px}
+#mapScroll{box-sizing:border-box;width:100%;max-height:calc(100dvh - 20px);overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;padding:22px 28px}
+#mapScroll>*{max-width:100%;min-width:0}
+#mapTitle,#futureMapTitle{overflow-wrap:anywhere;padding-right:25px}
+#roomMap,#futureMap{min-width:0}
+.map-room{box-sizing:border-box;min-width:0;max-width:100%;overflow:hidden}
+.map-room strong,.map-room small,.map-room .future-gateway,.map-room .future-status{display:block;min-width:0;max-width:100%;overflow-wrap:anywhere;white-space:normal;line-height:1.15}
+.map-room .room-number{line-height:.95}
+#futureDialog,#collection,#detail{max-width:calc(100vw - 16px);overflow-x:hidden;box-sizing:border-box}
+#detail figcaption,#detail audio{min-width:0;max-width:100%}
+@media(max-width:650px){
+ #mapDialog{width:calc(100vw - 16px);max-height:calc(100dvh - 16px)}
+ #mapScroll{padding:14px 12px;max-height:calc(100dvh - 20px)}
+ #mapTitle{font-size:clamp(23px,6.6vw,29px);line-height:1.04;margin:7px 0 8px;padding-right:22px}
+ #mapSubtitle,#futureMapNote{font-size:10px;line-height:1.2;margin:3px 0 5px}
+ #mapScroll .overline{font-size:9px}
+ #roomMap{gap:4px;padding:4px;margin:9px 0 7px}
+ #roomMap .map-room{min-height:65px;padding:5px 2px;gap:3px}
+ #roomMap .map-room strong{font-size:13px}
+ #roomMap .map-room .room-number{font-size:17px}
+ #roomMap .map-room small,#roomMap .map-room .future-gateway{font-size:8px;line-height:1.08}
+ .future-gateway{padding-top:2px}
+ #futureMapTitle{font-size:22px;margin:9px 0 3px;padding-right:0}
+ #futureMap{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;margin:6px 0 0}
+ #futureMap .map-room{min-height:62px;padding:5px 4px;gap:3px}
+ #futureMap .map-room strong{font-size:14px}
+ #futureMap .map-room .room-number{font-size:18px}
+ #futureMap .map-room .future-status{font-size:8px}
+ .room-nav{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:4px;width:100%;max-width:100%;box-sizing:border-box}
+ .room-nav button{min-width:0;white-space:normal;overflow-wrap:anywhere;font-size:10px;line-height:1.12;padding:5px 3px}
+ .help{min-width:0;max-width:calc(100vw - 170px);overflow-wrap:anywhere;box-sizing:border-box}
+ .help button{max-width:100%;white-space:normal;overflow-wrap:anywhere;padding:5px}
+ header,.top{max-width:100%;min-width:0;box-sizing:border-box}
+ .top button,.top select,.top a{min-width:0;max-width:100%;overflow-wrap:anywhere}
+}
+@media(max-width:365px){
+ /* Route cards become an ordered two-column list on very narrow screens, preserving
+    the route order and readable titles; desktop and wider phones retain the 4x3 map. */
+ #roomMap{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #roomMap .map-room{grid-column:auto!important;grid-row:auto!important;min-height:61px}
+ #roomMap .map-room strong{font-size:15px}
+ #mapScroll{padding:13px 10px}
+ #futureMap .map-room strong{font-size:13px}
+}
+
+/* A diagram of interior circulation, not a fictional unified floor plan. */
+.spine-map-link{display:block;width:100%;margin:12px 0 7px;padding:10px 12px;border-color:#d4be86;background:#43584d;color:#f4dfad;text-align:left;overflow-wrap:anywhere;white-space:normal}
+.spine-map-link[aria-current=true]{outline:2px solid #e8c97e;outline-offset:-3px}
+#roomMap.branch-map{display:flex;flex-direction:column;gap:7px;padding:6px;border:0;border-left:3px solid #c9ab73a0;margin:6px 0 10px 10px}
+.map-branch{display:grid;grid-template-columns:110px minmax(0,1fr);align-items:center;gap:7px;min-width:0}
+.branch-heading{font:400 18px/1.05 CG,Georgia;min-width:0;overflow-wrap:anywhere;color:#e5cc98;padding-left:4px}
+.branch-route{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;position:relative;align-items:stretch;min-width:0}
+#roomMap.branch-map .map-room{min-height:75px;padding:7px 4px;gap:3px;grid-column:auto!important;grid-row:auto!important}
+#roomMap.branch-map .map-room strong{font-size:17px}
+#roomMap.branch-map .room-number{font-size:20px}
+#roomMap.branch-map .map-room.future-wing{min-height:75px;border-style:dashed}
+#roomMap.branch-map .future-status{font-size:8px;letter-spacing:0}
+#mapDialog .close{top:8px;right:8px}
+#openCollection[hidden]{display:none}
+@media(max-width:650px){#roomMap.branch-map{margin-left:4px;gap:6px;padding:4px;border-left-width:2px}.map-branch{grid-template-columns:1fr;gap:3px}.branch-heading{font-size:14px;padding-left:2px}.branch-route{grid-template-columns:repeat(auto-fit,minmax(86px,1fr));gap:4px}#roomMap.branch-map .map-room{min-height:59px;padding:5px 3px}#roomMap.branch-map .map-room strong{font-size:14px}#roomMap.branch-map .room-number{font-size:17px}#roomMap.branch-map .map-room.future-wing{min-height:59px}.spine-map-link{font-size:10px;padding:7px 8px;margin:6px 0 4px}.map-branch:last-child .branch-route{grid-template-columns:repeat(2,minmax(0,1fr))}}

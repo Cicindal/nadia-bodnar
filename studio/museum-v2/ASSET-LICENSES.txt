@@ -1,0 +1,5 @@
+Gallery asset credits
+Poly Haven (CC0, https://polyhaven.com/license): Herringbone Parquet, Marble 01, Plaster Grey 04, Cloudy Vondelpark, Fancy Picture Frame 01 & 02, Chandelier 03.
+Innerscene, Harper seated animation (CC0): https://www.innerscene.com/tools/library/3d-parts/sit-down-and-stand-up-harper-3d-person-animated-a5e90c16 ; adapted meshes, textures, animation and four variants.
+Artworks and catalogue: Nadia Bodnar. All rights reserved.
+Three.js, MIT license.

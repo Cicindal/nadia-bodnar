@@ -6,7 +6,7 @@ Site trilingue : français (FR), anglais (EN) et ukrainien (UA).
 
 ## Pages principales
 
-- [Accueil](https://nadia-bodnar.fr/) : Présentation générale, œuvres en vedette, accès par couleur et musée virtuel 3D.
+- [Accueil](https://nadia-bodnar.fr/) : Présentation générale, œuvres en vedette, accès par couleur et galerie numérique 3D.
 - [Aquarelles florales](https://nadia-bodnar.fr/floral.html) : 28 aquarelles de bouquets, fleurs sauvages et jardins.
 - [Portraits](https://nadia-bodnar.fr/portraits.html) : 51 portraits et études de visages à l'aquarelle.
 - [Paysages](https://nadia-bodnar.fr/paysages.html) : 20 paysages (Collioure, Côte Vermeille, Palais des Rois de Majorque, Les Dombes, marines).
@@ -19,7 +19,7 @@ Site trilingue : français (FR), anglais (EN) et ukrainien (UA).
 
 ## Expériences interactives
 
-- [Musée virtuel 3D](https://nadia-bodnar.fr/#tour/0) : Parcours libre en 12 salles thématiques présentant les 148 aquarelles avec cartels (titre, dimensions, prix/disponibilité) et audioguides FR/EN/UA.
+- [Galerie numérique 3D](https://nadia-bodnar.fr/galerie-numerique.html) : Parcours libre en 12 salles thématiques présentant les 148 aquarelles avec cartels (titre, dimensions, prix/disponibilité) et audioguides FR/EN/UA.
 - [Explorer par couleur](https://nadia-bodnar.fr/#colors) : Filtrage chromatique, par format, température, lumière, dimensions et budget.
 - [Carnet de voyage](https://nadia-bodnar.fr/#map) : Carte interactive reliant Kossiv (Ukraine), Montgermont, Paris & Montmartre, Les Dombes, Béziers, Narbonne, Rivesaltes, Baho, Perpignan et Collioure.
 
