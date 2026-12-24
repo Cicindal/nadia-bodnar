@@ -1,6 +1,8 @@
 const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)],main=$('main'),body=document.body
 
 const motion=!matchMedia('(prefers-reduced-motion: reduce)').matches
+const touchPortrait=()=>innerWidth<=1400&&matchMedia('(orientation:portrait)').matches&&(navigator.maxTouchPoints>0||matchMedia('(pointer:coarse)').matches||/Android|iPhone|iPad/i.test(navigator.userAgent));
+const syncTouchLayout=()=>body.classList.toggle('touch-portrait',touchPortrait());syncTouchLayout();addEventListener('resize',syncTouchLayout,{passive:true});
 
 const saved=(key,fallback)=>{try{return JSON.parse(localStorage.getItem('nb3-'+key))??fallback}catch{return fallback}}
 
@@ -26,7 +28,7 @@ const link=(href,label,cl='')=>href.startsWith('tour/')?'<a class="'+cl+'" href=
 const action=(href,label)=>link(href,T(label)+' <b>↗</b>','action')
 const arAction=i=>'<a class="action ar-art-link" href="voir-chez-soi.html?id='+Number(i)+'&amp;lang='+['fr','en','uk'][lang]+'">'+T('Voir sur mon mur en RA|See on my wall in AR|Переглянути на моїй стіні в AR')+' <b>↗</b></a>'
 
-const pic=(i,cls='')=>'<img class="'+cls+'" loading="lazy" decoding="async" src="'+works[i].thumb+'" srcset="'+works[i].small+' 320w, '+works[i].thumb+' 640w" sizes="(max-width:900px) 46vw, 30vw" width="'+works[i].w+'" height="'+works[i].h+'" alt="'+artworkAlt(works[i]).replaceAll('"','&quot;')+'">'
+const pic=(i,cls='')=>'<img class="'+cls+'" loading="lazy" decoding="async" src="'+works[i].thumb+'" srcset="'+works[i].small+' 320w, '+works[i].thumb+' 640w" sizes="'+(touchPortrait()?'(max-width:1400px) 46vw, 30vw':'(max-width:900px) 46vw, 30vw')+'" width="'+works[i].w+'" height="'+works[i].h+'" alt="'+artworkAlt(works[i]).replaceAll('"','&quot;')+'">'
 
 const nums=g=>g===5?recent:works.slice(groups[g],groups[g+1]).map(w=>w.id)
 
@@ -342,13 +344,13 @@ function mountHome(){
 
  gsap.from('.intro h1 span',{opacity:0,yPercent:36,duration:.9,stagger:.05,ease:'power3.out'})
 
- if(innerWidth>900)hero.addEventListener('pointermove',e=>gsap.to(image,{xPercent:2-4*e.clientX/innerWidth,yPercent:2-4*e.clientY/innerHeight,duration:1,overwrite:true}))
+ if(innerWidth>900&&!touchPortrait()&&matchMedia('(pointer:fine)').matches)hero.addEventListener('pointermove',e=>gsap.to(image,{xPercent:2-4*e.clientX/innerWidth,yPercent:2-4*e.clientY/innerHeight,duration:1,overwrite:true}))
 
  gsap.fromTo('.deep img',{scale:1.8},{scale:1,scrollTrigger:{trigger:'.deep',start:'top bottom',end:'bottom top',scrub:true}})
 
  gsap.from('.sig',{clipPath:'inset(0 100% 0 0)',duration:1.6,scrollTrigger:'.sig'})
 
- if(innerWidth>900){
+ if(innerWidth>900&&!touchPortrait()&&matchMedia('(pointer:fine)').matches){
 
  const strip=$('.series')
 
