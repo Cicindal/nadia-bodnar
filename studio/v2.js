@@ -24,6 +24,7 @@ const galleryUrl=id=>'galerie-numerique.html?lang='+['fr','en','uk'][lang]+(id>0
 const link=(href,label,cl='')=>href.startsWith('tour/')?'<a class="'+cl+'" href="'+galleryUrl(Number(href.slice(5)))+'">'+T(label)+'</a>':routeToFile[href]?'<a class="'+cl+'" href="'+routeToFile[href]+'" data-route="'+href+'">'+T(label)+'</a>':'<a class="'+cl+'" href="#'+href+'">'+T(label)+'</a>'
 
 const action=(href,label)=>link(href,T(label)+' <b>↗</b>','action')
+const arAction=i=>'<a class="action ar-art-link" href="voir-chez-soi.html?id='+Number(i)+'&amp;lang='+['fr','en','uk'][lang]+'">'+T('Voir sur mon mur en RA|See on my wall in AR|Переглянути на моїй стіні в AR')+' <b>↗</b></a>'
 
 const pic=(i,cls='')=>'<img class="'+cls+'" loading="lazy" decoding="async" src="'+works[i].thumb+'" srcset="'+works[i].small+' 320w, '+works[i].thumb+' 640w" sizes="(max-width:900px) 46vw, 30vw" width="'+works[i].w+'" height="'+works[i].h+'" alt="'+artworkAlt(works[i]).replaceAll('"','&quot;')+'">'
 
@@ -381,7 +382,7 @@ function detail(i){
 
  ${note?'<div class="art-note"><small>'+T('Regard sur l’œuvre|About this work|Про роботу')+'</small><p>'+note+'</p></div>':''}<div class="palette">${(palettes[i]||[]).map(c=>'<button aria-label="'+T('Couleur|Colour|Колір')+' '+c+'" title="'+c+'" style="background:'+c+'"></button>').join('')}</div>
 
- <div class="row"><button id="zoom" class="action">${T('🔊 Écouter & zoomer|🔊 Listen & zoom|🔊 Слухати й збільшити')}</button>${action('wall/'+i,room)}${action('room/'+i,'Intérieurs 3D|3D interiors|3D інтер’єри')}</div>
+ <div class="row"><button id="zoom" class="action">${T('🔊 Écouter & zoomer|🔊 Listen & zoom|🔊 Слухати й збільшити')}</button>${arAction(i)}${action('wall/'+i,room)}${action('room/'+i,'Intérieurs 3D|3D interiors|3D інтер’єри')}</div>
 
  <div class="row">${action('contact/'+i,contact)}<button id="share" class="action">${T(share)}</button>${action('tour/'+i,visit)}</div>
 

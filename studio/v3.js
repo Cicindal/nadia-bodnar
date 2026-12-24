@@ -1,5 +1,5 @@
-const extraRoutes=[['colors','Par couleurs|By colour|За кольором',17],['match','Trouver mon œuvre|Find my painting|Добірка',81],['paint','Atelier libre|Studio|Майстерня',14],['map','Carnet de voyage|Travel journal|Подорожі',79]]
-function launchpad(){return '<section class="launch"><small>Nadia Bodnar · '+T('Expériences|Experiences|Досвід')+'</small><div>'+extraRoutes.map(([r,s,i])=>'<a href="#'+r+'">'+pic(i)+'<h3>'+T(s)+' ↗</h3></a>').join('')+'</div></section>'}
+const extraRoutes=[['colors','Par couleurs|By colour|За кольором',10],['match','Trouver mon œuvre|Find my painting|Добірка',81],['paint','Atelier libre|Studio|Майстерня',14],['map','Carnet de voyage|Travel journal|Подорожі',79]]
+function launchpad(){const arUrl='voir-chez-soi.html?lang='+['fr','en','uk'][lang];const arTile='<a class="ar-feature" href="'+arUrl+'"><div class="ar-feature-visual" aria-hidden="true"><div class="ar-room"><div class="ar-frame">'+pic(17)+'</div><div class="ar-console"></div><div class="ar-scan ar-scan-tl"></div><div class="ar-scan ar-scan-br"></div></div></div><div class="ar-feature-copy"><small>'+T('Réalité augmentée|Augmented reality|Доповнена реальність')+'</small><h3>'+T('Une aquarelle en 3D, chez vous.|A watercolour in 3D, in your home.|Акварель у 3D у вашому домі.')+'</h3><p>'+T('Imaginez une œuvre sur votre mur, à l’échelle réelle, avec la caméra de votre téléphone ou une photo.|See a painting at real scale on your wall, using your phone camera or a photo.|Уявіть картину на своїй стіні в реальному масштабі за допомогою камери телефона або фото.')+'</p><span class="action ar-feature-cta">'+T('Essayer sur mon mur|Try on my wall|Приміряти на моїй стіні')+' <b>↗</b></span></div></a>';return '<section class="launch"><small>Nadia Bodnar · '+T('Expériences|Experiences|Досвід')+'</small><div>'+arTile+extraRoutes.map(([r,s,i])=>'<a href="#'+r+'">'+pic(i)+'<h3>'+T(s)+' ↗</h3></a>').join('')+'</div></section>'}
 const btn=(id,label)=>'<button type="button" class="action" id="'+id+'">'+T(label)+'</button>'
 const select=(id,list)=>'<select aria-label="'+T(list[0])+'" id="'+id+'">'+list.map((s,i)=>'<option value="'+i+'">'+T(s)+'</option>').join('')+'</select>'
 const collectionSelect=()=>select('family',[cat,...labels.slice(0,5)])
@@ -43,7 +43,7 @@ function viewer(i){
  d.querySelector('strong').textContent=img.alt
  d.querySelector('details').open=false
  d.querySelector('p').textContent=commentary[i][lang]
- d.querySelector('.dest').innerHTML=action('wall/'+i,'Voir chez soi · Photo|My wall · Photo|Моя стіна · Фото')+action('room/'+i,'Intérieurs 3D|3D interiors|3D інтер’єри')
+ d.querySelector('.dest').innerHTML=arAction(i)+action('wall/'+i,'Voir chez soi · Photo|My wall · Photo|Моя стіна · Фото')+action('room/'+i,'Intérieurs 3D|3D interiors|3D інтер’єри')
  player.pause();player.src='guide/'+i+'-'+['fr','en','uk'][lang]+'.mp3'
  if(soundOn)player.play().catch(()=>duck(false))
  }
