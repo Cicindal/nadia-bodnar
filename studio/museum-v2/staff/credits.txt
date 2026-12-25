@@ -1,0 +1,19 @@
+Le Palais de l’aquarelle · Crédits des portraits 3D
+Ces représentations artistiques ne supposent aucune affiliation ni approbation des personnes représentées.
+
+Portraits I · Camille
+Adaptation des photographies d’Eva Rinaldi, sous CC BY-SA 2.0
+https://commons.wikimedia.org/wiki/File:Rowan_Atkinson,_2011.jpg
+https://commons.wikimedia.org/wiki/File:Rowan_Atkinson_2011_2_cropped.jpg
+Recadrage, correction de lumière, reprojection UV, sculpture et fusion des textures.
+Les adaptations photographiques sont sous CC BY-SA 2.0.
+https://creativecommons.org/licenses/by-sa/2.0/
+Google MediaPipe canonical_face_model.obj, connectivité adaptée et subdivisée, licence Apache 2.0
+https://github.com/google-ai-edge/mediapipe/blob/master/mediapipe/modules/face_geometry/data/canonical_face_model.obj
+https://nadia-bodnar.fr/studio/museum-v2/staff/LICENSE-Apache-2.0.txt
+MakeHuman Community hm08 · CC0
+
+Portraits II · Robert
+Skin adapted from Elena Ternovaja Robert Pattinson at Berlinale 2025, CC BY-SA 3.0 https://commons.wikimedia.org/wiki/File:Robert_Pattinson_at_Berlinale_2025.jpg; Harald Krichel Robert Pattinson-65806.jpg and -65808.jpg, CC BY-SA 4.0 https://commons.wikimedia.org/wiki/File:Robert_Pattinson-65808.jpg; Colleen Sturtevant Robert Pattinson Venice Film Festival (3x4 cropped).jpg 2026, CC BY-SA 4.0 https://commons.wikimedia.org/wiki/File:Robert_Pattinson_Venice_Film_Festival_(3x4_cropped).jpg; relighting, UV reprojection, blend, geometric sculpt. Combined texture under CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/. No private photo pixels in textures.
+https://commons.wikimedia.org/wiki/File:Robert_Pattinson-65806.jpg
+https://creativecommons.org/licenses/by-sa/3.0/
